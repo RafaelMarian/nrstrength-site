@@ -1,5 +1,5 @@
 // src/pages/FuturePage.jsx -> ACEASTA ESTE PAGINA CU VOTURI ȘI KANBAN
-import React, { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import '../App.css';
@@ -7,16 +7,11 @@ import PhoneMockup from '../components/PhoneMockup';
 
 function FuturePage({ text }) {
   const t = text.futurePage || { categories: {}, items: [] };
-  const [votes, setVotes] = useState({});
 
   useEffect(() => {
     window.scrollTo(0, 0);
     AOS.init({ once: true });
   }, []);
-
-  const handleVote = (id) => {
-    setVotes(prev => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
-  };
 
   const getItems = (catKey) => t.items ? t.items.filter(item => item.category === catKey) : [];
 
@@ -39,7 +34,7 @@ function FuturePage({ text }) {
               <h3 className="col-title plan">{t.categories?.planned || "Planned"}</h3>
               <div className="col-content">
                 {getItems('planned').map(item => (
-                  <FeatureCard key={item.id} item={item} onVote={handleVote} extraVotes={votes[item.id] || 0} />
+                  <FeatureCard key={item.id} item={item} />
                 ))}
               </div>
             </div>
@@ -48,7 +43,7 @@ function FuturePage({ text }) {
               <h3 className="col-title progress">{t.categories?.in_progress || "In Progress"}</h3>
               <div className="col-content">
                 {getItems('in_progress').map(item => (
-                  <FeatureCard key={item.id} item={item} onVote={handleVote} extraVotes={votes[item.id] || 0} />
+                  <FeatureCard key={item.id} item={item} />
                 ))}
               </div>
             </div>
@@ -75,15 +70,10 @@ function FuturePage({ text }) {
   );
 }
 
-const FeatureCard = ({ item, onVote, extraVotes, isDone }) => (
+const FeatureCard = ({ item, isDone }) => (
   <div className={`feature-card kanban-card ${isDone ? 'card-done' : ''}`}>
     <h4>{item.title}</h4>
     <p>{item.desc}</p>
-    {!isDone && (
-      <button className="vote-btn" onClick={() => onVote(item.id)}>
-        🔼 {item.votes + extraVotes}
-      </button>
-    )}
   </div>
 );
 

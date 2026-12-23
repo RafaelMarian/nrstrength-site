@@ -1,840 +1,771 @@
-// src/content.js - VERSIUNEA FINALĂ CU NUTRIȚIE, LEGAL, ȘI COLEȚIE CĂRȚI
+import { collectionCards } from './collectionCards';
+
+export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.nrstrength.app';
+export const PRIVACY_POLICY_URL = 'https://sites.google.com/view/nrstrength-privacy/pagina-de-pornire';
 
 export const content = {
   en: {
     nav: {
       features: "Features",
-      roadmap: "Roadmap",
-      download: "Download App",
-      cards: "Cards "
+      pricing: "Free vs Pro",
+      download: "Get the App",
+      cards: "Gallery"
     },
     hero: {
-      title: "Level Up Your Life.",
-      subtitle: "Fitness is hard. We make it an RPG. Grind your stats, earn loot, and get strong.",
-      cta: "Start Your Quest"
+      eyebrow: "Offline-first gym log",
+      title: "Log the set. Level up.",
+      subtitle: "A fast, modern workout tracker and strength log with built-in RPG progression. Open the app and start lifting — no account wall.",
+      cta: "Get it on Google Play",
+      secondary: "See Free vs Pro",
+      trailer: "Watch Trailer",
+      developer: "Vanra Systems"
     },
     features: {
-      title: "Game Features",
-      rpg_title: "The RPG Economy",
-      rpg_desc: "Loot drops, inventory systems, and gold. Earn 'Gym Socks' or 'Golden Dumbbells' just by working out.",
-      ai_title: "Super Smart Coach AI",
-      ai_desc: "An algorithm that knows you. Generates custom 12-week programs and filters exercises based on your injuries.",
-      analytics_title: "Pro Analytics",
-      analytics_desc: "3D Barbell visualization, Muscle Balance Radar, and Readiness Score for data nerds.",
-      privacy_title: "Offline & Private",
-      privacy_desc: "Your Data, Your Gains. Works offline, stores data locally. We don't sell your history.",
-      suggest_cta: "Have an Idea? Suggest a Feature!"
-    },
-    roadmap: {
-      title: "The Roadmap",
-      subtitle: "From notebook to App Store",
+      title: "Built for the gym floor",
+      subtitle: "Clean logging first. Progression, analytics, and tools when you want them.",
       items: [
-        { title: "Phase 1: Idea", desc: "I was at the gym and I had to note all workouts on a notebook. Then I had to make a working plan, so why don't I build an app for this?" },
-        { title: "Phase 2: Implementation", desc: "Starting to implement in Dart, learning, improving." },
-        { title: "Phase 3: First Prototype", desc: "First prototype was made, it was tested and the feedback was mixed so I had to improve." },
-        { title: "Phase 4: MVP", desc: "MVP is ready for testing and feedback." },
-        { title: "Phase 5: Release", desc: "The app is now available on Google Play." },
-        { title: "Phase 6: Future updates", desc: "Working on new features and improvements." }
-      ]
+        {
+          icon: "🏋️",
+          title: "Fast Workout Logging",
+          desc: "Hevy-style set table: SET | PREVIOUS | KG/LB | REPS | ✓. Automatic rest timer, instant PR badges, and a post-workout summary with volume, PRs, and XP."
+        },
+        {
+          icon: "📊",
+          title: "Smart Progress & Analytics",
+          desc: "Workout History, 1RM tracking, Muscle Balance, Readiness & Recovery, and a Plate Calculator for the next working set."
+        },
+        {
+          icon: "⚔️",
+          title: "RPG Progression Loop",
+          desc: "Level up from real workouts. Daily Quests, Medals, Hall of Fame, and unlockable Themes keep consistency visible."
+        },
+        {
+          icon: "🧭",
+          title: "3-Step Plan Wizard",
+          desc: "Instant starter routines tailored to goal, days per week, and equipment. Offline, with zero login wall."
+        },
+        {
+          icon: "🥗",
+          title: "Nutrition & Fasting Tools",
+          desc: "Calorie and macro targets, an intermittent fasting timer, and a barcode scanner — tucked neatly in Tools."
+        },
+        {
+          icon: "🔒",
+          title: "Offline & Private",
+          desc: "Works in gyms with bad signal. Your training log stays on device unless you choose features that need the network."
+        }
+      ],
+      suggest_cta: "Have an idea? Suggest a feature"
     },
-    testimonials: {
-      title: "What Athletes Say",
-      list: [
-        { name: "Alex D.", role: "Powerlifter", text: "Finally an app that understands block periodization. My deadlift went up 20kg in 3 months.", stars: 5 },
-        { name: "Sarah J.", role: "Crossfit", text: "The injury guardian saved my shoulder. It automatically swapped exercises when I felt pain.", stars: 5 },
-        { name: "Mike T.", role: "Beginner", text: "I love the RPG elements. Earning XP makes me want to go to the gym even on rainy days.", stars: 5 }
-      ]
+    pricing: {
+      title: "Free vs NRStrength Pro",
+      subtitle: "Log every session for free. Upgrade in the app when you want unlimited plans, deeper analytics, and no ads.",
+      note: "Monthly and yearly Pro subscriptions are available in-app via Google Play. Prices are shown at checkout.",
+      free: {
+        name: "Free",
+        price: "Start lifting",
+        cta: "Download free",
+        items: [
+          "Unlimited workout logging",
+          "Up to 4 saved routines",
+          "Up to 7 custom exercises",
+          "Rest timer and Plate Calculator",
+          "Basic RPG quests and history",
+          "Basic macros and fasting"
+        ]
+      },
+      pro: {
+        name: "NRStrength Pro",
+        price: "Monthly / Yearly",
+        cta: "See Pro in the app",
+        items: [
+          "Unlimited routines and custom exercises",
+          "Super Coach and progression suggestions",
+          "Advanced analytics: Muscle Balance, 1RM insights, Prediction, Readiness",
+          "All Theme Shop themes",
+          "CSV / PDF export",
+          "Nutrition Coach and Barcode Scanner",
+          "100% ad-free"
+        ]
+      }
     },
     faq: {
-      title: "Frequently Asked Questions",
+      title: "Questions lifters ask",
       list: [
-        { q: "Is the app free?", a: "We offer a generous Free Tier. The AI Coach requires a premium subscription (price of a coffee/month)." },
-        { q: "Does it work offline?", a: "Yes! All data is stored locally on your device. You only need internet for backups." },
-        { q: "Can I log my own workouts?", a: "Absolutely. You can use the AI recommendations or build your own routine from scratch." }
+        { q: "Do I need an account to start?", a: "No. NRStrength is built to log workouts immediately. There is no mandatory login wall before your first session." },
+        { q: "Does it work offline?", a: "Yes. Core logging is offline-first, so a dead gym signal does not block the set table, rest timer, or history." },
+        { q: "Is logging free?", a: "Yes. Unlimited workout logging is on the Free tier. Pro is optional and unlocks unlimited routines, advanced analytics, Super Coach, themes, export, Nutrition Coach, barcode scanning, and an ad-free experience." },
+        { q: "Where do I subscribe to Pro?", a: "Pro monthly and yearly plans are sold in the Android app through Google Play. This site does not list a fixed price." }
+      ]
+    },
+    roadmap: {
+      title: "From notebook to a serious gym log",
+      subtitle: "NRStrength started as a faster way to record sets. It is now a strength log with RPG progression.",
+      items: [
+        { title: "The notebook problem", desc: "Workouts lived on paper. The first goal was a faster log that remembered previous sets." },
+        { title: "A real training log", desc: "Routines, history, rest timing, and strength numbers moved into the app." },
+        { title: "Google Play launch", desc: "NRStrength shipped on Android so lifters could track sessions without a spreadsheet." },
+        { title: "Hevy-style logging", desc: "The set table, previous performance, rest timer, PR badges, and post-workout summary became the core loop." },
+        { title: "RPG progression", desc: "Daily Quests, Medals, Hall of Fame, and Themes turned consistency into a visible climb." },
+        { title: "Free and Pro", desc: "Unlimited logging stays free. Pro adds unlimited plans, Super Coach, advanced analytics, export, nutrition tools, and no ads." }
       ]
     },
     footer: {
       rights: "All rights reserved.",
-      slogan: "Built for Gamers who Lift."
+      slogan: "A Vanra Systems app. Built for lifters who want a fast log and a reason to come back.",
+      privacy: "Privacy Policy",
+      terms: "Terms & Medical"
     },
     coach: {
-      title: "Super Smart Coach",
-      subtitle: "The Brain Behind The Muscle",
-      intro: "More than just a tracker. A living, thinking intelligence that acts as your Strategist, Guardian, and Spotter.",
+      title: "Super Coach",
+      subtitle: "Progression suggestions for the next session",
+      intro: "Super Coach is a Pro tool inside NRStrength. It looks at the work you already logged and suggests how to progress — more load, more reps, or a smarter next target. It is an in-app training aid for your own sessions.",
       strategist: {
-        title: "The Strategist",
-        role: "Long-Term Planning",
-        desc: "Treats your training like an athlete's career using Block Periodization.",
-        phases: ["Phase 1: Hypertrophy", "Phase 2: Strength", "Phase 3: Peaking"]
+        title: "Next-set guidance",
+        role: "Progression",
+        desc: "Uses your recent sets and history to suggest the next working numbers instead of guessing from memory.",
+        phases: ["Load", "Reps", "Volume"]
       },
       architect: {
-        title: "The Architect",
-        role: "Surgical Precision",
-        desc: "Builds workouts based on your weak points and corrects posture imbalances automatically."
+        title: "Plan fit",
+        role: "Routines",
+        desc: "Helps you stay on the routine you built or generated with the 3-step wizard."
       },
       guardian: {
-        title: "The Guardian",
-        role: "Safety & Health",
-        desc: "Protects your joints. Swaps exercises instantly if you're injured and manages fatigue with auto-deloads."
+        title: "Honest limits",
+        role: "Free vs Pro",
+        desc: "Free still logs every workout. Super Coach and deeper progression suggestions are part of NRStrength Pro."
       },
       spotter: {
-        title: "The Spotter",
-        role: "Real-Time AI",
-        desc: "Adjusts the plan while you workout. Changes intensity based on how you feel right now."
+        title: "On the gym floor",
+        role: "During the session",
+        desc: "Keep the set table fast. Suggestions stay secondary to logging the work in front of you."
       },
       gamification: {
-        title: "Gamification",
-        role: "The Addiction",
-        desc: "Tracks NEAT (steps) and unlocks legendary rewards to keep your dopamine flowing."
+        title: "Tied to real work",
+        role: "XP from sessions",
+        desc: "Progression still starts with completed sets. RPG rewards follow the log, not the other way around."
       }
     },
     pages: {
-      training: "Training",
-      nutrition: "Nutrition",
-      profile: "Profile",
-      coach_btn: "Meet the Coach AI",
-      future: "Dev Log"
+      training: "Log",
+      nutrition: "Tools",
+      profile: "RPG",
+      coach_btn: "See Super Coach",
+      future: "Updates"
     },
     futurePage: {
-      title: "Future Development",
-      subtitle: "Vote on what we build next.",
+      title: "Product updates",
+      subtitle: "What shipped, and what we are tightening next.",
       categories: {
-        planned: "Planned 💡",
-        in_progress: "In Progress 🚧",
-        done: "Completed ✅"
+        planned: "Next",
+        in_progress: "In progress",
+        done: "Shipped"
       },
       items: [
-        { id: 1, title: "Smart Coach Upgrade", category: "planned", votes: 0, desc: "New features and system improvements." },
-        { id: 2, title: "Card Battle System", category: "planned", votes: 0, desc: "Challenge a friend to a lifting duel using cards." },
-        { id: 3, title: "Nutrition Revamp", category: "in_progress", votes: 0, desc: "Update the functinality of the nutrition page" },
-        { id: 4, title: "GPS Route Tracking", category: "in_progress", votes: 0, desc: "View your running routes directly on the map." },
-        { id: 5, title: "MVP ready and launched on google play store", category: "done", votes: 0, desc: "The app is now live on the Google Play Store." }
+        { id: 1, title: "Faster set logging", category: "done", votes: 0, desc: "Hevy-style set table with previous performance, rest timer, and PR badges." },
+        { id: 2, title: "RPG progression loop", category: "done", votes: 0, desc: "Levels, Daily Quests, Medals, Hall of Fame, and unlockable Themes." },
+        { id: 3, title: "3-step Plan Wizard", category: "done", votes: 0, desc: "Starter routines from goal, days per week, and equipment — offline." },
+        { id: 4, title: "Nutrition and fasting in Tools", category: "done", votes: 0, desc: "Macro targets, intermittent fasting timer, and barcode scanner." },
+        { id: 5, title: "Pro analytics polish", category: "in_progress", votes: 0, desc: "Clearer Muscle Balance, 1RM insights, Prediction, and Readiness views." },
+        { id: 6, title: "Export and Theme Shop", category: "in_progress", votes: 0, desc: "CSV/PDF export and the full Theme Shop for Pro." },
+        { id: 7, title: "Faster first session", category: "planned", votes: 0, desc: "A shorter path from install to the first logged set." }
       ]
     },
     trainingPage: {
-      title: "The Active Interface",
-      subtitle: "A living blueprint that adapts in real-time.",
+      title: "Fast workout logging",
+      subtitle: "A clean set table for real sessions. Previous numbers stay visible so you can beat last week without hunting through notes.",
       zones: [
         {
           id: 1,
-          name: "Zone 1: Command Center",
-          icon: "🎛️",
-          desc: "Strategic overview & Panic Buttons.",
+          name: "Set table",
+          icon: "1️⃣",
+          desc: "SET | PREVIOUS | KG/LB | REPS | ✓",
           details: [
-            "Dynamic Metadata: Recalculates duration instantly.",
-            "Time Saver Protocol: AI strips 'Fluff', locks Compounds, reduces rest to 45s. Saves 60 mins.",
-            "Plate Calculator: Visualizes exact loading (e.g. 2x20kg) to reduce math fatigue."
+            "Log working sets in a compact table built for between-set speed.",
+            "Previous performance sits next to the current set.",
+            "Switch KG/LB without rebuilding the workout."
           ]
         },
         {
           id: 2,
-          name: "Zone 2: Coach's Voice",
-          icon: "🗣️",
-          desc: "Real-time AI feedback loop.",
+          name: "Rest timer",
+          icon: "⏱️",
+          desc: "Starts when the set is done.",
           details: [
-            "RPE Analysis: Detects Sandbagging (RPE 5) vs Grinding (RPE 10).",
-            "Injury Guardian: Blocks unsafe moves (e.g. Behind Neck Press) if shoulder pain is flagged."
+            "Automatic rest timer after you check off a set.",
+            "Stay on the clock without leaving the log.",
+            "Jump back in when the rest window ends."
           ]
         },
         {
           id: 3,
-          name: "Zone 3: Work Floor",
-          icon: "🏋️",
-          desc: "Tiered execution logic.",
+          name: "PRs and summary",
+          icon: "🏆",
+          desc: "Know when you beat the book.",
           details: [
-            "Smart Sorting: Tier 1 Compounds pinned at top.",
-            "History Ghost: Sees previous session stats as faint targets.",
-            "Intelligent Substitution: Swaps exercises based on biomechanics (Barbell -> Dumbbell)."
+            "Instant PR badges when a set is a new best.",
+            "Post-workout summary with volume, PRs, and XP.",
+            "History keeps the session available for the next visit."
           ]
         },
         {
           id: 4,
-          name: "Zone 4: Recovery Engine",
-          icon: "⏱️",
-          desc: "Managing the space between sets.",
+          name: "Plan Wizard",
+          icon: "🧭",
+          desc: "Three steps to a starter routine.",
           details: [
-            "Auto-Rest: Starts automatically on set completion.",
-            "Smart Duration: 3min for Compounds, 1:30 for ISOs.",
-            "Media Control: Lowers music volume during rest."
+            "Pick a goal, days per week, and equipment.",
+            "Get a starter routine without creating an account.",
+            "Save up to 4 routines on Free; unlimited on Pro."
           ]
         },
         {
           id: 5,
-          name: "Zone 5: Victory Lap",
-          icon: "🏆",
-          desc: "Closing the session & Macro-update.",
+          name: "Plate Calculator",
+          icon: "🧮",
+          desc: "Load the bar without mental math.",
           details: [
-            "Session Rating: Pain > 5 triggers Injury Protocol next session.",
-            "Gamification: Haptics & Confetti on PRs.",
-            "Data Write: Updates Imbalance Tracker immediately."
+            "See which plates to put on each side.",
+            "Useful on Free and Pro.",
+            "Keep the calculator next to the working weight."
           ]
         }
       ],
-      tech_title: "Under The Hood",
-      tech_subtitle: "System Architecture Deep Dive",
+      tech_title: "Progress you can check",
+      tech_subtitle: "History, strength numbers, and recovery tools around the log.",
       tech_stack: [
-        { title: "The Time Engine", desc: "Reverse-Engineers from Goal Date. Allocates phases (Hypertrophy -> Strength -> Peaking) backwards." },
-        { title: "Tiered Logic", desc: "Tier 1 (Anchors) never rotate. Tier 2 (Accessories) rotate monthly to prevent boredom." },
-        { title: "Imbalance Analyst", desc: "If Push > Pull + 4 sets, injects Face Pulls into Leg Day automatically." },
-        { title: "Safety State", desc: "Tag-based exclusion. 'Shoulder Injury' blocks all IDs with tag 'overhead'." }
+        { title: "Workout History", desc: "Open past sessions and reuse what actually happened." },
+        { title: "1RM tracking", desc: "Follow estimated one-rep max as your working sets climb." },
+        { title: "Muscle Balance", desc: "See whether push, pull, and legs are drifting apart. Advanced view is Pro." },
+        { title: "Readiness & Recovery", desc: "A simple check-in before you decide how hard to push. Advanced readiness is Pro." }
       ]
     },
     profilePage: {
-      title: "The Me Hub",
-      subtitle: "Your Trophy Room and Control Panel.",
+      title: "RPG progression",
+      subtitle: "The game layer sits on top of real workouts. Finish the session, earn the climb.",
       zones: [
         {
           id: 1,
-          name: "Zone 1: Identity & Status",
-          icon: "🔥",
-          desc: "Player Card, XP Level & Streak.",
+          name: "Levels from training",
+          icon: "⬆️",
+          desc: "XP comes from completed work.",
           details: [
-            "Level Ring: Circular progress bar. XP Sources: Workouts (+100), Steps (+50).",
-            "Gamification: Tap level to reveal 'Next Reward' (e.g. Gold Theme).",
-            "Streak Flame: Tracks consistency. Miss a day? It resets to 0. The ultimate retention hook."
+            "Level up from real workouts, not empty taps.",
+            "Post-workout summary includes the XP you just earned.",
+            "The log stays the source of truth."
           ]
         },
         {
           id: 2,
-          name: "Zone 2: The Trophy Room",
-          icon: "🏆",
-          desc: "Gamification Shop & Collection.",
+          name: "Daily Quests",
+          icon: "📜",
+          desc: "Small targets that pull you back in.",
           details: [
-            "Currency Wallet: Counts 'Gold Coins' earned from sweat.",
-            "Collection Grid: Unlocked Cards (Themes, Blueprints) with Rarity glows (Common vs Legendary).",
-            "Item Shop: Spend gold to equip new app skins."
+            "Basic RPG quests are available on Free.",
+            "Quests sit beside the training log, not in a separate social feed.",
+            "Finish the work, then collect the progress."
           ]
         },
         {
           id: 3,
-          name: "Zone 3: The Lab",
-          icon: "🧪",
-          desc: "Analytics & Biometrics Proof.",
+          name: "Medals & Hall of Fame",
+          icon: "🏅",
+          desc: "A record of the lifts that mattered.",
           details: [
-            "Strength Chart: Auto-plots Estimated 1RM trends for Squat, Bench, Deadlift.",
-            "Body Cards: 2x2 Grid for Weight, BMI, TDEE, Body Fat %.",
-            "Data Source: Scans Hive history to extract max efforts."
+            "Medals mark milestones from training.",
+            "Hall of Fame keeps standout sessions and records visible.",
+            "Built for personal progress you can review after each session."
           ]
         },
         {
           id: 4,
-          name: "Zone 4: The Mirror",
-          icon: "🪞",
-          desc: "Visual Transformation Gallery.",
+          name: "Themes",
+          icon: "🎨",
+          desc: "Unlock a look that matches the grind.",
           details: [
-            "Timeline View: Horizontal list of physique photos stored locally.",
-            "Compare Tool: Side-by-side view (First Photo vs Latest Photo) to visualize gains."
-          ]
-        },
-        {
-          id: 5,
-          name: "Zone 5: Control Panel",
-          icon: "🎚️",
-          desc: "Coach Configuration & Inputs.",
-          details: [
-            "Injury Protocol: Select 'Right Shoulder' -> AI hot-swaps Overhead Press for Lateral Raises instantly.",
-            "Equipment Profile: Toggle Gym/Home. Triggers Plan Regeneration.",
-            "Peaking Engine: Set 'Wedding Date' -> AI calculates the Macrocycle backwards to peak then."
+            "Themes change the app chrome without changing the log.",
+            "Pro unlocks every Theme Shop theme.",
+            "Dark, high-contrast UI stays the default training look."
           ]
         }
       ],
-      tech_title: "System Architecture",
-      tech_subtitle: "How the Profile Logic Works",
+      tech_title: "What the RPG loop is for",
+      tech_subtitle: "Motivation on top of a serious strength log.",
       tech_stack: [
-        { title: "Leveling Algorithm", desc: "Formula: Total XP / 1000. Gamification triggers haptic feedback on level up." },
-        { title: "The Guardian Logic", desc: "Injury Toggle acts as a Global Filter. It scans the active JSON plan and removes banned IDs." },
-        { title: "Local Storage", desc: "Photos for 'The Mirror' are stored in the device's secure sandbox, never uploaded." },
-        { title: "Dynamic Rarity", desc: "Item borders render via CSS gradients based on metadata: 'legendary' | 'common'." }
+        { title: "Workout first", desc: "Logging speed matters more than decoration. RPG rewards follow completed sessions." },
+        { title: "No login wall", desc: "You can start the loop without creating an account first." },
+        { title: "Free quests", desc: "Basic RPG quests and history stay on the Free tier." },
+        { title: "Pro cosmetics", desc: "All Theme Shop themes are included with NRStrength Pro." }
       ]
     },
     nutritionPage: {
-      title: "The Fuel Station",
-      subtitle: "Dynamic Nutrition synced with your Training Phase.",
+      title: "Nutrition & fasting tools",
+      subtitle: "Fuel tools live in Tools, next to the log — not in the way of the workout.",
       zones: [
         {
           id: 1,
-          name: "Zone 1: The Dashboard",
-          icon: "🔋",
-          desc: "Calorie Ring & Macro Split.",
+          name: "Calorie & macro targets",
+          icon: "🎯",
+          desc: "Basic macros on Free.",
           details: [
-            "Calorie Ring: Visual gauge. Green = On Track, Red = Surplus, Orange = Undereating.",
-            "Smart Target: TDEE + Phase Modifier. Growth Phase adds +250kcal. Peaking Phase cuts to maintenance.",
-            "Macro Split: Protein (Priority), Carbs (Performance), Fats (Health)."
+            "Set calorie and macro targets for the day.",
+            "Track protein, carbs, and fats against the plan.",
+            "Keep nutrition available without opening a second app."
           ]
         },
         {
           id: 2,
-          name: "Zone 2: Supply Chain",
-          icon: "🛒",
-          desc: "Food Database & Custom Creation.",
+          name: "Intermittent fasting",
+          icon: "⏳",
+          desc: "A simple timer for the eating window.",
           details: [
-            "Search: Queries standard DB + 'My Foods' custom DB.",
-            "Creation Station: Add custom foods (Name, Macros) to local Hive storage.",
-            "Filters: Prioritizes items you log frequently."
+            "Start and stop a fasting timer.",
+            "Basic fasting tools are on Free.",
+            "Use it alongside training days, not instead of them."
           ]
         },
         {
           id: 3,
-          name: "Zone 3: Daily Log",
-          icon: "📝",
-          desc: "Consumption History & Meal Grouping.",
+          name: "Barcode scanner",
+          icon: "📷",
+          desc: "Pro: scan packaged food faster.",
           details: [
-            "Meal Groups: Collapsible Breakfast, Lunch, Dinner lists.",
-            "Interaction: Swipe left to delete items. Sticky 'Totals Row' at the bottom.",
-            "Add Logic: '+' button injects food into specific meal slot."
+            "Barcode Scanner is part of NRStrength Pro.",
+            "Nutrition Coach is also a Pro tool.",
+            "Free still covers basic macros and fasting."
           ]
         },
         {
           id: 4,
-          name: "Zone 4: Hydration & Extras",
-          icon: "💧",
-          desc: "Water Tracker & Supplements.",
+          name: "Stays in Tools",
+          icon: "🧰",
+          desc: "Out of the way until you need it.",
           details: [
-            "Water Tracker: Tap glass icon to add 250ml. Long press to reset.",
-            "Supplement Checklist: Daily toggles for Creatine and Whey. Resets at midnight."
-          ]
-        },
-        {
-          id: 5,
-          name: "Zone 5: The Strategist",
-          icon: "🧠",
-          desc: "Diet Settings aligned with Training.",
-          details: [
-            "Diet Preference: Toggle Low Carb / Balanced. AI recalculates macro ratios instantly.",
-            "Auto-Sync: If ON, Coach overrides TDEE based on current Mesocycle (e.g. cuts calories on Deload week)."
+            "The workout log remains the home screen habit.",
+            "Nutrition, fasting, and scanning sit in Tools.",
+            "Open them after the session or between meals."
           ]
         }
       ],
-      tech_title: "Under The Hood",
-      tech_subtitle: "Nutrition Logic Architecture",
+      tech_title: "Free vs Pro in Tools",
+      tech_subtitle: "Basic tracking stays free. Coaching and scanning are Pro.",
       tech_stack: [
-        { title: "TDEE Algorithm", desc: "Mifflin-St Jeor Formula tailored by activity level modifier." },
-        { title: "Phase Sync", desc: "Observer Pattern. Nutrition Service listens to Training Service state changes." },
-        { title: "Local DB", desc: "Custom foods stored in Hive box 'user_foods' for offline access." },
-        { title: "State Management", desc: "Reactive Provider updates 'Calories Remaining' instantly across the UI." }
+        { title: "Free", desc: "Basic macros and fasting timer." },
+        { title: "Pro", desc: "Nutrition Coach and Barcode Scanner, plus an ad-free app." },
+        { title: "Offline habit", desc: "Log food and training even when the gym Wi-Fi is useless." },
+        { title: "No extra account", desc: "Start using the tools without a mandatory login wall." }
       ]
     },
     collectionPage: {
-      title: "Inventory",
-      subtitle: "Gotta lift 'em all. Collect loot from gym battles.",
-      filters: { 
-        all: "All", 
-        common: "Common", 
-        rare: "Rare", 
-        epic: "Epic", 
-        legendary: "Legendary" 
+      title: "Gallery",
+      subtitle: "A look at NRStrength collectibles and gym flavor. The product itself is a workout log with RPG progression.",
+      filters: {
+        all: "All",
+        common: "Common",
+        rare: "Rare",
+        epic: "Epic",
+        legendary: "Legendary"
       },
-      cards: [
-        // ============================================================
-        // --- LEGENDARY (1) ---
-        // ============================================================
-        { id: 'l1', name: 'Mr. Olympia', rarity: 'legendary', image: '/assets/img/cards/Mr.Olympia.jpeg', desc: "Trofeul suprem. Ai reușit.", stats: { str: 999, respect: 1000 } },
-
-        // ============================================================
-        // --- EPIC (8) ---
-        // ============================================================
-        { id: 'e1', name: 'Creatine Mono', rarity: 'epic', image: '/assets/img/cards/CreatineMono.jpeg', desc: "Pudra albă a puterii. 5g zilnic.", stats: { str: 85, energy: 90 } },
-        { id: 'e2', name: 'Heavy Dumbbell', rarity: 'epic', image: '/assets/img/cards/HeavyDumbbell.jpeg', desc: "Fiare vechi. Destul de grele să zdrobească ego-uri.", stats: { str: 95, ego: -50 } },
-        { id: 'e3', name: 'Whey Isolate', rarity: 'epic', image: '/assets/img/cards/WheyIsolate.jpeg', desc: "90% proteine. Gust scump.", stats: { str: 80, wealth: -20 } },
-        { id: 'e4', name: 'Lifting Shoes', rarity: 'epic', image: '/assets/img/cards/LiftingShoes.jpeg', desc: "Toc solid pentru genuflexiuni adânci.", stats: { stability: 100, style: 50 } },
-        { id: 'e5', name: 'Massage Gun', rarity: 'epic', image: '/assets/img/cards/MassageGun.jpeg', desc: "Terapie percutivă. Sună ca o bormașină.", stats: { recovery: 100, noise: 80 } },
-        { id: 'e6', name: 'EZ Curl Bar', rarity: 'epic', image: '/assets/img/cards/EZCurlBar.jpeg', desc: "Bară curbată pentru bicepși masivi.", stats: { biceps: 100, wristPain: -50 } },
-        { id: 'e7', name: 'Pre-Workout', rarity: 'epic', image: '/assets/img/cards/Pre-Workout.jpeg', desc: "Furnicături de Beta-Alanină.", stats: { energy: 100, focus: 100 } },
-        { id: 'e8', name: 'Smart Watch', rarity: 'epic', image: '/assets/img/cards/SmartWatch.jpeg', desc: "Monitorizează fiecare bătaie. Nu muri.", stats: { tech: 100, anxiety: 20 } },
-
-        // ============================================================
-        // --- RARE (12) ---
-        // ============================================================
-        { id: 'r1', name: 'Pro Shaker', rarity: 'rare', image: '/assets/img/cards/ProShaker.jpeg', desc: "Tehnologie anti-scurgere. Are bilă de metal.", stats: { str: 10, mix: 100 } },
-        { id: 'r2', name: 'ZMA', rarity: 'rare', image: '/assets/img/cards/ZMA.jpeg', desc: "Somn adânc, vise mari.", stats: { recovery: 80, dreams: 100 } },
-        { id: 'r3', name: 'Wrist Wraps', rarity: 'rare', image: '/assets/img/cards/WristWraps.jpeg', desc: "Salvează încheieturile la împins greu.", stats: { support: 70, str: 20 } },
-        { id: 'r4', name: 'Knee Sleeves', rarity: 'rare', image: '/assets/img/cards/KneeSleeves.jpeg', desc: "Ține articulațiile calde.", stats: { warmth: 80, bounce: 30 } },
-        { id: 'r5', name: 'Liquid Chalk', rarity: 'rare', image: '/assets/img/cards/LiquidChalk.jpeg', desc: "Fără mizerie, priză maximă. Stil Ninja.", stats: { grip: 90, mess: 0 } },
-        { id: 'r6', name: 'Weight Vest', rarity: 'rare', image: '/assets/img/cards/WeightVest.jpeg', desc: "+10kg gravitație. Pentru cei hardcore.", stats: { difficulty: 90, str: 40 } },
-        { id: 'r7', name: 'Lifting Straps', rarity: 'rare', image: '/assets/img/cards/LiftingStraps.jpeg', desc: "Nu te mai ține priza? Acum te ține.", stats: { grip: 100, forearms: -10 } },
-        { id: 'r8', name: 'Omega 3', rarity: 'rare', image: '/assets/img/cards/Omega3.jpeg', desc: "Puterea creierului și lubrifiere articulații.", stats: { health: 50, iq: 10 } },
-        { id: 'r9', name: 'Peanut Butter', rarity: 'rare', image: '/assets/img/cards/PeanutButter.jpeg', desc: "Bombă calorică. Delicios.", stats: { calories: 500, joy: 100 } },
-        { id: 'r10', name: 'Gym Buddy', rarity: 'rare', image: '/assets/img/cards/GymBuddy.jpeg', desc: "Spawn rar. Ajută la asistență.", stats: { safety: 100, motivation: 50 } },
-        { id: 'r11', name: 'Foam Roller', rarity: 'rare', image: '/assets/img/cards/FoamRoller.jpeg', desc: "Doare atât de bine.", stats: { pain: 80, mobility: 50 } },
-        { id: 'r12', name: 'Yoga Mat', rarity: 'rare', image: '/assets/img/cards/YogaMat.jpeg', desc: "Spațiul meu sigur.", stats: { comfort: 60, zen: 100 } },
-
-        // ============================================================
-        // --- COMMON (40) ---
-        // ============================================================
-        { id: 'c1', name: 'Gym Socks', rarity: 'common', image: '/assets/img/cards/GymSocks.jpeg', desc: "Albe și simple. Măcar se potrivesc.", stats: { style: 5, smell: 0 } },
-        { id: 'c2', name: 'Plastic Bottle', rarity: 'common', image: '/assets/img/cards/PlasticBottle.jpeg', desc: "Refolosită de 50 de ori. Microplastice incluse.", stats: { health: -5, hydration: 50 } },
-        { id: 'c3', name: 'Sweat Towel', rarity: 'common', image: '/assets/img/cards/SweatTowel.jpeg', desc: "Pentru șters banca. Nu fi tipul ăla.", stats: { hygiene: 50, respect: 10 } },
-        { id: 'c4', name: 'Banana', rarity: 'common', image: '/assets/img/cards/Banana.jpeg', desc: "Pre-workout natural. Pompă de potasiu.", stats: { energy: 30, digest: 100 } },
-        { id: 'c5', name: 'Locker Key', rarity: 'common', image: '/assets/img/cards/LockerKey.jpeg', desc: "Nu o pierde. Pedeapsa sunt burpees.", stats: { anxiety: 20, access: 100 } },
-        { id: 'c6', name: 'Protein Bar', rarity: 'common', image: '/assets/img/cards/ProteinBar.jpeg', desc: "Gust de carton, efect magic.", stats: { protein: 20, taste: 5 } },
-        { id: 'c7', name: 'Elastic Band', rarity: 'common', image: '/assets/img/cards/ElasticBand.jpeg', desc: "Risc să te plesnească, dar bun la încălzire.", stats: { warmup: 50, danger: 20 } },
-        { id: 'c8', name: 'Chalk Block', rarity: 'common', image: '/assets/img/cards/ChalkBlock.jpeg', desc: "Face mizerie. Patronul te urăște.", stats: { grip: 80, mess: 100 } },
-        { id: 'c9', name: 'Headband', rarity: 'common', image: '/assets/img/cards/Headband.jpeg', desc: "Stil anii 80. Ține transpirația departe.", stats: { style: 80, vision: 100 } },
-        { id: 'c10', name: 'Broccoli', rarity: 'common', image: '/assets/img/cards/Broccoli.jpeg', desc: "Gust: 0/10. Sănătate: 10/10.", stats: { health: 100, taste: 0 } },
-        { id: 'c11', name: 'Chicken Breast', rarity: 'common', image: '/assets/img/cards/ChickenBreast.jpeg', desc: "Uscat și fără gust. Soarta culturistului.", stats: { protein: 30, joy: -10 } },
-        { id: 'c12', name: 'White Rice', rarity: 'common', image: '/assets/img/cards/WhiteRice.jpeg', desc: "Încărcare cu carbohidrați. Ușor de digerat.", stats: { carbs: 40, energy: 40 } },
-        { id: 'c13', name: 'Oats', rarity: 'common', image: '/assets/img/cards/Oats.jpeg', desc: "Micul dejun al campionilor (și cailor).", stats: { carbs: 50, pump: 20 } },
-        { id: 'c14', name: 'Coffee', rarity: 'common', image: '/assets/img/cards/Coffee.jpeg', desc: "Pre-workout ieftin. Tremurici garantat.", stats: { energy: 60, jitters: 80 } },
-        { id: 'c15', name: 'Lost Airpod', rarity: 'common', image: '/assets/img/cards/LostAirpod.jpeg', desc: "L-ai găsit pe stângul. Unde e dreptul?", stats: { music: 50, sadness: 50 } },
-        { id: 'c16', name: 'Gym Card', rarity: 'common', image: '/assets/img/cards/GymCard.jpeg', desc: "Nu uita să scanezi.", stats: { access: 100, memory: 10 } },
-        { id: 'c17', name: 'Skipping Rope', rarity: 'common', image: '/assets/img/cards/SkippingRope.jpeg', desc: "Cardio? Noi nu facem asta aici.", stats: { cardio: 100, fatigue: 100 } },
-        { id: 'c18', name: 'Tupperware', rarity: 'common', image: '/assets/img/cards/Tupperware.jpeg', desc: "Caserolă pătată cu sos de roșii.", stats: { prep: 100, stain: 100 } },
-        { id: 'c19', name: 'Protein Scoop', rarity: 'common', image: '/assets/img/cards/ProteinScoop.jpeg', desc: "Îngropată la fundul cutiei.", stats: { digging: 100, protein: 25 } },
-        { id: 'c20', name: 'Flip Flops', rarity: 'common', image: '/assets/img/cards/FlipFlops.jpeg', desc: "Papuci de duș. Esențiali pentru igienă.", stats: { hygiene: 100, style: 0 } },
-        { id: 'c21', name: 'Tangled Earphones', rarity: 'common', image: '/assets/img/cards/TangledEarphones.jpeg', desc: "10 minute de descurcat înainte de antrenament.", stats: { rage: 50, music: 100 } },
-        { id: 'c22', name: 'Warm Water', rarity: 'common', image: '/assets/img/cards/WarmWater.jpeg', desc: "De la robinet. Deloc răcoritoare.", stats: { hydration: 30, taste: -20 } },
-        { id: 'c23', name: 'Generic Shaker', rarity: 'common', image: '/assets/img/cards/GenericShaker.jpeg', desc: "Curge puțin. Miroase ciudat.", stats: { mix: 50, smell: 80 } },
-        { id: 'c24', name: 'Green Apple', rarity: 'common', image: '/assets/img/cards/GreenApple.jpeg', desc: "Față acră garantată. Fibre bune totuși.", stats: { health: 20, sour: 100 } },
-        { id: 'c25', name: 'Cheap Padlock', rarity: 'common', image: '/assets/img/cards/CheapPadlock.jpeg', desc: "Ai uitat codul? Cheamă foarfeca.", stats: { security: 20, panic: 50 } },
-        { id: 'c26', name: 'Cotton T-Shirt', rarity: 'common', image: '/assets/img/cards/CottonT-Shirt.jpeg', desc: "Devine greu când e ud. Greșeală de începător.", stats: { comfort: 50, weight: 10 } },
-        { id: 'c27', name: 'Canned Tuna', rarity: 'common', image: '/assets/img/cards/CannedTuna.jpeg', desc: "O deschizi în vestiar? Iei ban.", stats: { protein: 25, smell: 100 } },
-        { id: 'c28', name: '3-in-1 Soap', rarity: 'common', image: '/assets/img/cards/3-in-1Soap.jpeg', desc: "Șampon, gel de duș și degresant motor.", stats: { clean: 50, drySkin: 100 } },
-        { id: 'c29', name: 'Paper Towel', rarity: 'common', image: '/assets/img/cards/PaperTowel.jpeg', desc: "Aspru pe față, mai bun decât nimic.", stats: { absorb: 30, scratch: 20 } },
-        { id: 'c30', name: 'Spinach', rarity: 'common', image: '/assets/img/cards/Spinach.jpeg', desc: "Stil Popeye. Se ofilește în 2 secunde.", stats: { iron: 10, volume: -50 } },
-        { id: 'c31', name: 'Instant Coffee', rarity: 'common', image: '/assets/img/cards/InstantCoffee.jpeg', desc: "Doar apă fierbinte cu boabe. Trezește-te!", stats: { energy: 40, taste: 10 } },
-        { id: 'c32', name: 'Brown Rice', rarity: 'common', image: '/assets/img/cards/BrownRice.jpeg', desc: "Durează o veșnicie să fiarbă.", stats: { health: 60, time: -50 } },
-        { id: 'c33', name: 'Hair Tie', rarity: 'common', image: '/assets/img/cards/HairTie.jpeg', desc: "Mereu dispare când ai nevoie.", stats: { utility: 100, stealth: 100 } },
-        { id: 'c34', name: 'Day Pass', rarity: 'common', image: '/assets/img/cards/DayPass.jpeg', desc: "O singură intrare. Fă-o să conteze.", stats: { cost: 50, time: 24 } },
-        { id: 'c35', name: 'Yoga Ball', rarity: 'common', image: '/assets/img/cards/YogaBall.jpeg', desc: "Amuzant să sari pe ea. Greu să stai pe ea.", stats: { balance: 50, fun: 80 } },
-        { id: 'c36', name: 'Plastic Fork', rarity: 'common', image: '/assets/img/cards/PlasticFork.jpeg', desc: "S-a rupt când mâncai friptura.", stats: { utility: 10, durability: 0 } },
-        { id: 'c37', name: 'Rusty Plate', rarity: 'common', image: '/assets/img/cards/RustyPlate.jpeg', desc: "Fiare vechi. Nevoie de antitetanos?", stats: { weight: 20, rust: 100 } },
-        { id: 'c38', name: 'Out of Order', rarity: 'common', image: '/assets/img/cards/OutofOrder.jpeg', desc: "Aparatul pe care îl voiai e stricat.", stats: { disappointment: 100, rage: 50 } },
-        { id: 'c39', name: 'Mirror Selfie', rarity: 'common', image: '/assets/img/cards/MirrorSelfie.jpeg', desc: "Te-ai antrenat dacă nu ai postat?", stats: { narcissism: 100, gains: 0 } },
-        { id: 'c40', name: 'Callused Hands', rarity: 'common', image: '/assets/img/cards/CallusedHands.jpeg', desc: "Strângere de mână aspră. Insignă de onoare.", stats: { grip: 20, soft: -100 } }
-      ]
+      cards: collectionCards
     },
     legal: {
       privacy_title: "Privacy Policy",
       terms_title: "Terms & Medical Disclaimer",
-      updated: "Last updated: December 2024",
+      privacy_updated: "Official privacy policy is hosted separately and linked in the footer.",
+      terms_updated: "Please read this before training with NRStrength.",
       privacy_content: [
-        { h: "1. Data Collection", p: "We collect your email address purely for the waiting list. We do not sell your data to third parties." },
-        { h: "2. Health Data", p: "In the future app, all health data (weight, photos) will be stored locally on your device or securely encrypted in the cloud." },
-        { h: "3. Your Rights", p: "You can request the deletion of your data at any time by contacting support@nrstrength.com." }
+        { h: "Official policy", p: "The current NRStrength Privacy Policy is published at https://sites.google.com/view/nrstrength-privacy/pagina-de-pornire. That page is the policy used for the Android app on Google Play." },
+        { h: "Local training data", p: "Workout, nutrition, and related fitness logs are designed to live on your device for offline use. Contact details for privacy questions are listed on the official policy page." },
+        { h: "This website", p: "The marketing site may collect an email and suggestion if you submit the feature-idea form. We do not sell that information." }
       ],
       terms_content: [
-        { h: "1. Medical Disclaimer (CRITICAL)", p: "NRStrength is not a medical app. The exercises and AI suggestions are for informational purposes only. Consult a physician before starting any workout program. By using this app, you agree that you exercise at your own risk." },
-        { h: "2. Intellectual Property", p: "The code, design, and 'Super Smart Coach' logic are owned by NRStrength." },
-        { h: "3. User Conduct", p: "We reserve the right to ban users who attempt to hack, scrape, or abuse the platform." }
+        { h: "1. Medical Disclaimer", p: "NRStrength is not a medical app. Exercises, plans, analytics, and Super Coach suggestions are for informational purposes only. Consult a physician before starting any workout program. You train at your own risk." },
+        { h: "2. Subscriptions", p: "NRStrength Pro monthly and yearly subscriptions are billed through Google Play. Pricing, renewal, and cancellation follow Google Play terms shown in the app." },
+        { h: "3. Intellectual Property", p: "The NRStrength name, design, and app experience are owned by Vanra Systems / NRStrength." }
       ]
     }
   },
 
   ro: {
     nav: {
-      features: "Funcționalități",
-      roadmap: "Roadmap",
-      download: "Descarcă Aplicația",
-      cards: "Cărți"
+      features: "Funcții",
+      pricing: "Free vs Pro",
+      download: "Descarcă",
+      cards: "Galerie"
     },
     hero: {
-      title: "Crește-ți Nivelul.",
-      subtitle: "Fitness-ul e greu. Noi îl transformăm într-un RPG. Crește-ți stats-urile, câștigă loot și devino puternic.",
-      cta: "Începe Misiunea"
+      eyebrow: "Jurnal de sală offline-first",
+      title: "Notează setul. Crește nivelul.",
+      subtitle: "Un tracker de antrenament și jurnal de forță, rapid și modern, cu progresie RPG. Deschizi aplicația și începi — fără zid de cont.",
+      cta: "Descarcă din Google Play",
+      secondary: "Vezi Free vs Pro",
+      trailer: "Vezi trailerul",
+      developer: "Vanra Systems"
     },
     features: {
-      title: "Funcționalități",
-      rpg_title: "Economie RPG",
-      rpg_desc: "Loot drops, inventar și aur. Câștigă 'Șosete de Sală' sau 'Ganterele de Aur' doar antrenându-te.",
-      ai_title: "Antrenor AI Inteligent",
-      ai_desc: "Un algoritm care te cunoaște. Generează programe de 12 săptămâni și filtrează exercițiile dacă ai accidentări.",
-      analytics_title: "Analize Pro",
-      analytics_desc: "Vizualizare 3D a barei, Radar de Balans Muscular și Scored de Pregătire pentru pasionații de date.",
-      privacy_title: "Offline & Privat",
-      privacy_desc: "Datele tale, Mușchii tăi. Funcționează fără net, stocare locală. Nu îți vindem istoricul.",
-      suggest_cta: "Ai o Idee? Sugerează o Funcționalitate!"
-    },
-    roadmap: {
-      title: "Evoluția Proiectului",
-      subtitle: "De la caiet la App Store",
+      title: "Făcut pentru podeaua sălii",
+      subtitle: "Întâi logarea curată. Progresia, analizele și uneltele vin când ai nevoie de ele.",
       items: [
-        { title: "Faza 1: Ideea", desc: "Eram la sală și trebuia să-mi notez toate antrenamentele într-un caiet. Apoi a trebuit să fac un plan de antrenament, așa că mi-am zis: de ce să nu construiesc o aplicație pentru asta?" },
-        { title: "Faza 2: Implementarea", desc: "Am început implementarea în Dart, învățând și îmbunătățind constant procesul." },
-        { title: "Faza 3: Primul Prototip", desc: "Primul prototip a fost realizat și testat. Feedback-ul a fost mixt, așa că a trebuit să aduc îmbunătățiri." },
-        { title: "Faza 4: MVP", desc: "MVP-ul este gata pentru testare și feedback din partea utilizatorilor." },
-        { title: "Faza 5: Lansare", desc: "Aplicația este acum disponibilă pe Google Play." },
-        { title: "Faza 6: Actualizări viitoare", desc: "Se lucrează la noi funcționalități și îmbunătățiri." }
-      ]
+        {
+          icon: "🏋️",
+          title: "Logare rapidă",
+          desc: "Tabel de seturi în stil Hevy: SET | PREVIOUS | KG/LB | REPS | ✓. Timer de pauză automat, badge-uri de PR și sumar după antrenament cu volum, PR-uri și XP."
+        },
+        {
+          icon: "📊",
+          title: "Progres și analize",
+          desc: "Istoric, tracking 1RM, Muscle Balance, Readiness & Recovery și calculator de discuri."
+        },
+        {
+          icon: "⚔️",
+          title: "Progresie RPG",
+          desc: "Crești nivelul din antrenamente reale. Daily Quests, medalii, Hall of Fame și teme deblocabile."
+        },
+        {
+          icon: "🧭",
+          title: "Plan Wizard în 3 pași",
+          desc: "Rutine de start după obiectiv, zile pe săptămână și echipament. Offline, fără login obligatoriu."
+        },
+        {
+          icon: "🥗",
+          title: "Nutriție și fasting",
+          desc: "Ținte de calorii și macro, timer de intermittent fasting și scanner de coduri de bare — în Tools."
+        },
+        {
+          icon: "🔒",
+          title: "Offline și privat",
+          desc: "Funcționează și când semnalul din sală e slab. Jurnalul rămâne pe telefon."
+        }
+      ],
+      suggest_cta: "Ai o idee? Propune o funcție"
     },
-    testimonials: {
-      title: "Ce Spun Atleții",
-      list: [
-        { name: "Alex D.", role: "Powerlifter", text: "În sfârșit o aplicație care înțelege periodizarea. Îndreptările mele au crescut cu 20kg în 3 luni.", stars: 5 },
-        { name: "Sarah J.", role: "Crossfit", text: "Gardianul de accidentări mi-a salvat umărul. A schimbat automat exercițiile când am simțit durere.", stars: 5 },
-        { name: "Mike T.", role: "Începător", text: "Ador elementele RPG. Faptul că primesc XP mă motivează să merg la sală și când plouă.", stars: 5 }
-      ]
+    pricing: {
+      title: "Free vs NRStrength Pro",
+      subtitle: "Loghezi fiecare sesiune gratuit. Faci upgrade în aplicație când vrei planuri nelimitate, analize avansate și zero reclame.",
+      note: "Abonamentele Pro lunar și anual sunt disponibile în aplicație prin Google Play. Prețul apare la checkout.",
+      free: {
+        name: "Free",
+        price: "Începe antrenamentul",
+        cta: "Descarcă gratis",
+        items: [
+          "Logare nelimitată de antrenamente",
+          "Până la 4 rutine salvate",
+          "Până la 7 exerciții custom",
+          "Timer de pauză și calculator de discuri",
+          "Quest-uri RPG de bază și istoric",
+          "Macro-uri și fasting de bază"
+        ]
+      },
+      pro: {
+        name: "NRStrength Pro",
+        price: "Lunar / Anual",
+        cta: "Vezi Pro în aplicație",
+        items: [
+          "Rutine și exerciții custom nelimitate",
+          "Super Coach și sugestii de progresie",
+          "Analize avansate: Muscle Balance, 1RM, Prediction, Readiness",
+          "Toate temele din Theme Shop",
+          "Export CSV / PDF",
+          "Nutrition Coach și Barcode Scanner",
+          "100% fără reclame"
+        ]
+      }
     },
     faq: {
-      title: "Întrebări Frecvente",
+      title: "Întrebări frecvente",
       list: [
-        { q: "Este aplicația gratuită?", a: "Oferim o versiune gratuită generoasă. Antrenorul AI necesită abonament (prețul unei cafele/lună)." },
-        { q: "Funcționează offline?", a: "Da! Toate datele sunt stocate local pe telefon. Ai nevoie de net doar pentru backup." },
-        { q: "Pot să-mi fac propriul antrenament?", a: "Absolut. Poți folosi recomandările AI sau să-ți construiești rutina de la zero." }
+        { q: "Am nevoie de cont ca să încep?", a: "Nu. Poți loga antrenamente imediat. Nu există un zid de login obligatoriu înainte de prima sesiune." },
+        { q: "Merge offline?", a: "Da. Logarea de bază este offline-first: tabelul de seturi, timerul și istoricul nu depind de semnalul din sală." },
+        { q: "Logarea e gratuită?", a: "Da. Logarea nelimitată e pe Free. Pro este opțional și deblochează rutine nelimitate, analize avansate, Super Coach, teme, export, Nutrition Coach, barcode și experiență fără reclame." },
+        { q: "Unde iau Pro?", a: "Planurile Pro lunar și anual se cumpără în aplicația Android prin Google Play. Site-ul nu afișează un preț fix." }
+      ]
+    },
+    roadmap: {
+      title: "De la caiet la un jurnal serios",
+      subtitle: "NRStrength a pornit ca un mod mai rapid de a nota seturile. Acum este un jurnal de forță cu progresie RPG.",
+      items: [
+        { title: "Problema caietului", desc: "Antrenamentele stăteau pe hârtie. Primul obiectiv a fost un log mai rapid, care ține minte seturile anterioare." },
+        { title: "Un jurnal real", desc: "Rutinele, istoricul, pauzele și cifrele de forță au intrat în aplicație." },
+        { title: "Lansarea pe Google Play", desc: "NRStrength a ajuns pe Android ca să poți urmări sesiunile fără spreadsheet." },
+        { title: "Logare în stil Hevy", desc: "Tabelul de seturi, performanța anterioară, timerul, badge-urile de PR și sumarul au devenit bucla principală." },
+        { title: "Progresie RPG", desc: "Daily Quests, medalii, Hall of Fame și teme au făcut consistența vizibilă." },
+        { title: "Free și Pro", desc: "Logarea nelimitată rămâne gratuită. Pro adaugă planuri nelimitate, Super Coach, analize, export, unelte de nutriție și zero reclame." }
       ]
     },
     footer: {
       rights: "Toate drepturile rezervate.",
-      slogan: "Construit pentru Gamerii care Trag de Fiare."
+      slogan: "O aplicație Vanra Systems. Pentru cei care vor un log rapid și un motiv să revină.",
+      privacy: "Politica de confidențialitate",
+      terms: "Termeni și disclaimer medical"
     },
     coach: {
-      title: "Antrenor Super Inteligent",
-      subtitle: "Creierul din spatele Mușchilor",
-      intro: "Mai mult decât un tracker. O inteligență vie care acționează ca Strateg, Gardian și Spotter.",
+      title: "Super Coach",
+      subtitle: "Sugestii de progresie pentru sesiunea următoare",
+      intro: "Super Coach este o unealtă Pro în NRStrength. Se uită la munca deja logată și sugerează cum să progresezi. Este un ajutor de antrenament în aplicație, pentru propriile tale sesiuni.",
       strategist: {
-        title: "Strategul",
-        role: "Planificare pe Termen Lung",
-        desc: "Îți tratează antrenamentul ca pe cariera unui atlet, folosind Periodizarea în Blocuri.",
-        phases: ["Faza 1: Hipertrofie", "Faza 2: Forță", "Faza 3: Vârf de Formă"]
+        title: "Ghidaj pentru setul următor",
+        role: "Progresie",
+        desc: "Folosește seturile recente și istoricul ca să sugereze următoarele cifre de lucru.",
+        phases: ["Greutate", "Repetări", "Volum"]
       },
       architect: {
-        title: "Arhitectul",
-        role: "Precizie Chirurgicală",
-        desc: "Construiește antrenamente bazate pe punctele slabe și corectează automat dezechilibrele posturale."
+        title: "Potrivire cu planul",
+        role: "Rutine",
+        desc: "Te ajută să rămâi pe rutina construită sau generată cu wizard-ul în 3 pași."
       },
       guardian: {
-        title: "Gardianul",
-        role: "Siguranță & Sănătate",
-        desc: "Îți protejează articulațiile. Schimbă exercițiile instant dacă ești accidentat și gestionează oboseala."
+        title: "Limite clare",
+        role: "Free vs Pro",
+        desc: "Free loghează în continuare fiecare antrenament. Super Coach face parte din NRStrength Pro."
       },
       spotter: {
-        title: "Spotter-ul",
-        role: "AI în Timp Real",
-        desc: "Ajustează planul în timp ce te antrenezi. Schimbă intensitatea în funcție de cum te simți acum."
+        title: "Pe podeaua sălii",
+        role: "În timpul sesiunii",
+        desc: "Tabelul de seturi rămâne rapid. Sugestiile sunt secundare față de logarea muncii."
       },
       gamification: {
-        title: "Gamification",
-        role: "Adicția Bună",
-        desc: "Urmărește NEAT (pașii) și deblochează recompense legendare pentru a menține dopamina."
+        title: "Legat de munca reală",
+        role: "XP din sesiuni",
+        desc: "Progresia pornește tot de la seturile terminate. Recompensele RPG urmează jurnalul."
       }
     },
     pages: {
-      training: "Antrenament",
-      nutrition: "Nutriție",
-      profile: "Profil",
-      coach_btn: "Cunoaște Antrenorul AI",
-      future: "Urmatorele developari"
+      training: "Log",
+      nutrition: "Tools",
+      profile: "RPG",
+      coach_btn: "Vezi Super Coach",
+      future: "Update-uri"
     },
     futurePage: {
-      title: "Dezvoltare Viitoare",
-      subtitle: "Votează ce construim mai departe.",
+      title: "Update-uri produs",
+      subtitle: "Ce a ieșit deja și ce șlefuim mai departe.",
       categories: {
-        planned: "Planificat 💡",
-        in_progress: "În Lucru 🚧",
-        done: "Finalizat ✅"
+        planned: "Urmează",
+        in_progress: "În lucru",
+        done: "Lansat"
       },
       items: [
-        { id: 1, title: "Adaptare Smart Coach", category: "planned", votes: 0, desc: "Noi functii si modificari." },
-        { id: 2, title: "Joc de carti", category: "planned", votes: 0, desc: "Provoacă un prieten la un duel de ridicări." },
-        { id: 3, title: "Modificare pagina de nutritie", category: "in_progress", votes: 0, desc: "Actualizarea funcționalității paginii de nutriție" },
-        { id: 4, title: "Map", category: "in_progress", votes: 0, desc: "Poti sa vezi ruta ta pe mapa." },
-        { id: 5, title: "MVP gata și lansat pe Google Play Store", category: "done", votes: 0, desc: "Aplicația este acum live pe Google Play Store." }
+        { id: 1, title: "Logare mai rapidă", category: "done", votes: 0, desc: "Tabel de seturi cu performanță anterioară, timer și badge-uri de PR." },
+        { id: 2, title: "Progresie RPG", category: "done", votes: 0, desc: "Niveluri, Daily Quests, medalii, Hall of Fame și teme." },
+        { id: 3, title: "Plan Wizard în 3 pași", category: "done", votes: 0, desc: "Rutine de start după obiectiv, zile și echipament — offline." },
+        { id: 4, title: "Nutriție și fasting în Tools", category: "done", votes: 0, desc: "Ținte macro, timer de fasting și scanner de coduri." },
+        { id: 5, title: "Șlefuire analize Pro", category: "in_progress", votes: 0, desc: "Muscle Balance, 1RM, Prediction și Readiness mai clare." },
+        { id: 6, title: "Export și Theme Shop", category: "in_progress", votes: 0, desc: "Export CSV/PDF și Theme Shop complet pentru Pro." },
+        { id: 7, title: "Prima sesiune mai rapidă", category: "planned", votes: 0, desc: "Un drum mai scurt de la instalare la primul set logat." }
       ]
     },
     trainingPage: {
-      title: "Interfața Activă",
-      subtitle: "Un plan viu care se adaptează în timp real.",
+      title: "Logare rapidă de antrenament",
+      subtitle: "Un tabel de seturi curat pentru sesiuni reale. Cifrele anterioare rămân vizibile ca să bați săptămâna trecută.",
       zones: [
         {
           id: 1,
-          name: "Zona 1: Centrul de Comandă",
-          icon: "🎛️",
-          desc: "Privire de ansamblu & Butoane de Panică.",
+          name: "Tabel de seturi",
+          icon: "1️⃣",
+          desc: "SET | PREVIOUS | KG/LB | REPS | ✓",
           details: [
-            "Metadate Dinamice: Recalculează durata instant.",
-            "Protocol Economisire Timp: AI șterge 'umplutura', blochează exercițiile compuse, reduce pauza la 45s.",
-            "Calculator Discuri: Vizualizează încărcarea exactă (ex. 2x20kg)."
+            "Loghezi seturile de lucru într-un tabel compact.",
+            "Performanța anterioară stă lângă setul curent.",
+            "Schimbi KG/LB fără să reconstruiești antrenamentul."
           ]
         },
         {
           id: 2,
-          name: "Zona 2: Vocea Antrenorului",
-          icon: "🗣️",
-          desc: "Feedback AI în timp real.",
+          name: "Timer de pauză",
+          icon: "⏱️",
+          desc: "Pornește când setul e gata.",
           details: [
-            "Analiză RPE: Detectează Lenevirea (RPE 5) vs Efort Maxim (RPE 10).",
-            "Gardian Accidentări: Blochează mișcări nesigure dacă ai dureri."
+            "Timer automat după ce bifezi setul.",
+            "Rămâi pe ceas fără să ieși din log.",
+            "Revii când se termină pauza."
           ]
         },
         {
           id: 3,
-          name: "Zona 3: Podeaua de Lucru",
-          icon: "🏋️",
-          desc: "Logica de execuție etajată.",
+          name: "PR-uri și sumar",
+          icon: "🏆",
+          desc: "Vezi imediat când ai bătut recordul.",
           details: [
-            "Sortare Inteligentă: Tier 1 (Compuse) fixate sus.",
-            "Fantoma Istoric: Vezi cifrele sesiunii trecute ca țintă.",
-            "Substituție Inteligentă: Schimbă exerciții biomecanic echivalente."
+            "Badge-uri de PR instant.",
+            "Sumar după antrenament cu volum, PR-uri și XP.",
+            "Istoricul păstrează sesiunea pentru data viitoare."
           ]
         },
         {
           id: 4,
-          name: "Zona 4: Motorul de Recuperare",
-          icon: "⏱️",
-          desc: "Gestionarea pauzelor.",
+          name: "Plan Wizard",
+          icon: "🧭",
+          desc: "Trei pași până la o rutină de start.",
           details: [
-            "Auto-Rest: Pornește automat la final de set.",
-            "Durată Smart: 3min pentru Compuse, 1:30 pentru Izolare.",
-            "Control Media: Scade volumul muzicii în pauză."
+            "Alegi obiectivul, zilele pe săptămână și echipamentul.",
+            "Primești o rutină fără să creezi cont.",
+            "Până la 4 rutine pe Free; nelimitat pe Pro."
           ]
         },
         {
           id: 5,
-          name: "Zona 5: Turul de Onoare",
-          icon: "🏆",
-          desc: "Finalizare & Actualizare Macro.",
+          name: "Calculator de discuri",
+          icon: "🧮",
+          desc: "Încarci bara fără calcule mentale.",
           details: [
-            "Rating Sesiune: Durerea > 5 declanșează Protocolul de Accidentare.",
-            "Gamification: Haptic & Confetti la recorduri.",
-            "Scriere Date: Actualizează Trackerul de Dezechilibru imediat."
+            "Vezi ce discuri pui pe fiecare parte.",
+            "Disponibil pe Free și Pro.",
+            "Rămâne lângă greutatea de lucru."
           ]
         }
       ],
-      tech_title: "Sub Capotă",
-      tech_subtitle: "Analiză Arhitectură Sistem",
+      tech_title: "Progres pe care îl poți verifica",
+      tech_subtitle: "Istoric, cifre de forță și unelte de recuperare în jurul logului.",
       tech_stack: [
-        { title: "Motorul de Timp", desc: "Inginerie Inversă de la Data Țintă. Alocă fazele (Hipertrofie -> Forță) înapoi." },
-        { title: "Logica Etajată", desc: "Tier 1 (Ancore) nu se rotesc. Tier 2 (Accesorii) se rotesc lunar." },
-        { title: "Analist Dezechilibru", desc: "Dacă Împins > Tras + 4 seturi, injectează Face Pulls în ziua de picioare." },
-        { title: "Stare Siguranță", desc: "Excludere pe bază de tag-uri. 'Accidentare Umăr' blochează tot ce are tag 'overhead'." }
+        { title: "Istoric", desc: "Deschizi sesiunile trecute și refolosești ce s-a întâmplat." },
+        { title: "Tracking 1RM", desc: "Urmărești 1RM-ul estimat pe măsură ce cresc seturile de lucru." },
+        { title: "Muscle Balance", desc: "Vezi dacă împinsul, trasul și picioarele se dezechilibrează. Vederea avansată e Pro." },
+        { title: "Readiness & Recovery", desc: "Un check-in simplu înainte să decizi cât de tare împingi. Readiness avansat e Pro." }
       ]
     },
     profilePage: {
-      title: "Hub-ul Meu",
-      subtitle: "Sala ta de Trofee și Panoul de Control.",
+      title: "Progresie RPG",
+      subtitle: "Stratul de joc stă peste antrenamente reale. Termini sesiunea, urci nivelul.",
       zones: [
         {
           id: 1,
-          name: "Zona 1: Identitate & Status",
-          icon: "🔥",
-          desc: "Card Jucător, Nivel XP & Serie.",
+          name: "Niveluri din antrenament",
+          icon: "⬆️",
+          desc: "XP-ul vine din munca terminată.",
           details: [
-            "Inel Nivel: Bară circulară. Surse XP: Antrenamente (+100), Pași (+50).",
-            "Gamification: Apasă pe nivel pentru a vedea 'Următoarea Recompensă'.",
-            "Focul Seriei (Streak): Urmărește consistența. Ai sărit o zi? Se resetează la 0."
+            "Crești nivelul din antrenamente reale.",
+            "Sumarul de după sesiune include XP-ul câștigat.",
+            "Jurnalul rămâne sursa de adevăr."
           ]
         },
         {
           id: 2,
-          name: "Zona 2: Sala Trofeelor",
-          icon: "🏆",
-          desc: "Magazin & Colecție Gamification.",
+          name: "Daily Quests",
+          icon: "📜",
+          desc: "Ținte mici care te aduc înapoi.",
           details: [
-            "Portofel: Numără 'Monedele de Aur' câștigate prin transpirație.",
-            "Grila Colecție: Cărți deblocate (Teme, Planuri) cu străluciri de Raritate.",
-            "Item Shop: Cheltuie aur pentru a echipa skin-uri noi."
+            "Quest-urile RPG de bază sunt pe Free.",
+            "Stau lângă jurnal, nu într-un feed social.",
+            "Termini munca, apoi colectezi progresul."
           ]
         },
         {
           id: 3,
-          name: "Zona 3: Laboratorul",
-          icon: "🧪",
-          desc: "Analize & Dovezi Biometrice.",
+          name: "Medalii și Hall of Fame",
+          icon: "🏅",
+          desc: "Un record al ridicărilor care au contat.",
           details: [
-            "Grafic Forță: Trasează automat trendul 1RM Estimat pentru Genuflexiuni, Împins, Îndreptări.",
-            "Carduri Corp: Grilă 2x2 pentru Greutate, BMI, TDEE, Grăsime %.",
-            "Sursa Date: Scanează istoricul Hive pentru a extrage eforturile maxime."
+            "Medaliile marchează praguri din antrenament.",
+            "Hall of Fame ține vizibile sesiunile și recordurile importante.",
+            "Făcut pentru progresul personal pe care îl revezi după fiecare sesiune."
           ]
         },
         {
           id: 4,
-          name: "Zona 4: Oglinda",
-          icon: "🪞",
-          desc: "Galerie de Transformare Vizuală.",
+          name: "Teme",
+          icon: "🎨",
+          desc: "Deblochezi un look potrivit efortului.",
           details: [
-            "Timeline: Listă orizontală cu poze fizice stocate local.",
-            "Unealta Comparare: Vedere Side-by-side (Prima Poză vs Ultima Poză)."
-          ]
-        },
-        {
-          id: 5,
-          name: "Zona 5: Panou de Control",
-          icon: "🎚️",
-          desc: "Configurare Antrenor & Setări.",
-          details: [
-            "Protocol Accidentare: Alegi 'Umăr Drept' -> AI înlocuiește Presa Militară cu Ridicări Laterale.",
-            "Profil Echipament: Comutator Sală/Acasă. Regenerează planul instant.",
-            "Motor de Vârf: Setezi 'Data Nunții' -> AI calculează Macrociclul invers."
+            "Temele schimbă aspectul, nu logul.",
+            "Pro deblochează toate temele din Theme Shop.",
+            "UI-ul dark, cu contrast mare, rămâne look-ul de antrenament."
           ]
         }
       ],
-      tech_title: "Arhitectura Sistemului",
-      tech_subtitle: "Cum funcționează logica Profilului",
+      tech_title: "La ce folosește bucla RPG",
+      tech_subtitle: "Motivație peste un jurnal de forță serios.",
       tech_stack: [
-        { title: "Algoritm Nivelare", desc: "Formula: Total XP / 1000. Gamification declanșează haptic feedback la level up." },
-        { title: "Logica Gardian", desc: "Toggle-ul de Accidentare acționează ca filtru global. Scanează JSON-ul activ și șterge ID-urile interzise." },
-        { title: "Stocare Locală", desc: "Pozele pentru 'Oglindă' sunt stocate în sandbox-ul securizat al telefonului, niciodată uploadate." },
-        { title: "Raritate Dinamică", desc: "Marginile itemelor sunt randate prin CSS gradients bazat pe metadata: 'legendary' | 'common'." }
+        { title: "Antrenamentul primul", desc: "Viteza de logare contează mai mult decât decorul. Recompensele RPG urmează sesiunile terminate." },
+        { title: "Fără zid de login", desc: "Poți începe bucla fără să creezi un cont." },
+        { title: "Quest-uri Free", desc: "Quest-urile RPG de bază și istoricul rămân pe Free." },
+        { title: "Cosmetice Pro", desc: "Toate temele din Theme Shop sunt incluse în NRStrength Pro." }
       ]
     },
     nutritionPage: {
-      title: "Stația de Alimentare",
-      subtitle: "Nutriție Dinamică sincronizată cu Antrenamentul.",
+      title: "Unelte de nutriție și fasting",
+      subtitle: "Uneltele de fuel stau în Tools, lângă log — nu în calea antrenamentului.",
       zones: [
         {
           id: 1,
-          name: "Zona 1: Panoul de Bord",
-          icon: "🔋",
-          desc: "Inel Calorii & Macro Split.",
+          name: "Ținte de calorii și macro",
+          icon: "🎯",
+          desc: "Macro-uri de bază pe Free.",
           details: [
-            "Inel Calorii: Indicator vizual. Verde = OK, Roșu = Surplus, Portocaliu = Subnutriție.",
-            "Ținta Smart: TDEE + Modificator Fază. Creștere +250kcal. Definire scade la mentenanță.",
-            "Macro Split: Proteine (Prioritate), Carbohidrați (Performanță), Grăsimi (Sănătate)."
+            "Setezi țintele de calorii și macro pentru zi.",
+            "Urmărești proteine, carbohidrați și grăsimi.",
+            "Ai nutriția la îndemână fără o a doua aplicație."
           ]
         },
         {
           id: 2,
-          name: "Zona 2: Aprovizionare",
-          icon: "🛒",
-          desc: "Bază de Date & Creație Personalizată.",
+          name: "Intermittent fasting",
+          icon: "⏳",
+          desc: "Un timer simplu pentru fereastra de masă.",
           details: [
-            "Căutare: Interoghează DB standard + 'My Foods' (DB personal).",
-            "Stația de Creație: Adaugă alimente custom (Nume, Macro) în Hive local.",
-            "Filtre: Prioritizează itemele logate frecvent de tine."
+            "Pornești și oprești timerul de fasting.",
+            "Uneltele de fasting de bază sunt pe Free.",
+            "Le folosești lângă zilele de antrenament."
           ]
         },
         {
           id: 3,
-          name: "Zona 3: Jurnal Zilnic",
-          icon: "📝",
-          desc: "Istoric Consum & Grupare Mese.",
+          name: "Scanner de coduri",
+          icon: "📷",
+          desc: "Pro: scanezi mai rapid alimentele ambalate.",
           details: [
-            "Grupuri Mese: Liste pliabile (Mic Dejun, Prânz, Cină).",
-            "Interacțiune: Swipe stânga pentru ștergere. Rând 'Total' fixat jos.",
-            "Logica Adăugare: Butonul '+' injectează alimentul în slotul specific."
+            "Barcode Scanner face parte din NRStrength Pro.",
+            "Nutrition Coach este tot o unealtă Pro.",
+            "Free acoperă macro-urile și fasting-ul de bază."
           ]
         },
         {
           id: 4,
-          name: "Zona 4: Hidratare & Extra",
-          icon: "💧",
-          desc: "Tracker Apă & Suplimente.",
+          name: "Rămân în Tools",
+          icon: "🧰",
+          desc: "Stau deoparte până ai nevoie de ele.",
           details: [
-            "Tracker Apă: Apasă paharul pentru +250ml. Apăsare lungă pentru reset.",
-            "Checklist Suplimente: Toggle zilnic pentru Creatină și Whey. Reset la miezul nopții."
-          ]
-        },
-        {
-          id: 5,
-          name: "Zona 5: Strategul",
-          icon: "🧠",
-          desc: "Setări Dietă aliniate cu Antrenamentul.",
-          details: [
-            "Preferință Dietă: Toggle Low Carb / Echilibrat. AI recalculează rațiile macro instant.",
-            "Auto-Sync: Dacă e ON, Antrenorul ignoră TDEE-ul și dictează caloriile bazat pe Mesociclu (ex. scade caloriile în săptămâna de Deload)."
+            "Jurnalul de antrenament rămâne obiceiul principal.",
+            "Nutriția, fasting-ul și scanarea stau în Tools.",
+            "Le deschizi după sesiune sau între mese."
           ]
         }
       ],
-      tech_title: "Sub Capotă",
-      tech_subtitle: "Arhitectura Logică Nutriție",
+      tech_title: "Free vs Pro în Tools",
+      tech_subtitle: "Tracking-ul de bază rămâne gratuit. Coaching-ul și scanarea sunt Pro.",
       tech_stack: [
-        { title: "Algoritm TDEE", desc: "Formula Mifflin-St Jeor adaptată după nivelul de activitate." },
-        { title: "Sincronizare Fază", desc: "Observer Pattern. Serviciul Nutriție ascultă schimbările de stare din Serviciul Antrenament." },
-        { title: "DB Local", desc: "Alimentele custom sunt stocate în cutia Hive 'user_foods' pentru acces offline." },
-        { title: "State Management", desc: "Provider Reactiv actualizează 'Calorii Rămase' instant în tot UI-ul." }
+        { title: "Free", desc: "Macro-uri de bază și timer de fasting." },
+        { title: "Pro", desc: "Nutrition Coach și Barcode Scanner, plus aplicație fără reclame." },
+        { title: "Obicei offline", desc: "Loghezi mâncarea și antrenamentul și când Wi-Fi-ul din sală e inutil." },
+        { title: "Fără cont extra", desc: "Folosești uneltele fără un zid de login obligatoriu." }
       ]
     },
-   collectionPage: {
-      title: "Inventar", // <--- Traducere Titlu
-      subtitle: "Câștigă iteme din bătăliile de la sală.", // <--- Traducere Subtitlu
-      filters: { 
-        all: "Toate", // <--- Traducere Filtru
-        common: "Comun", 
-        rare: "Rar", 
-        epic: "Epic", 
-        legendary: "Legendar" 
+    collectionPage: {
+      title: "Galerie",
+      subtitle: "O privire asupra colecționabilelor NRStrength. Produsul în sine este un jurnal de antrenament cu progresie RPG.",
+      filters: {
+        all: "Toate",
+        common: "Comun",
+        rare: "Rar",
+        epic: "Epic",
+        legendary: "Legendar"
       },
-      cards: [
-        // ============================================================
-        // --- LEGENDARY (1) ---
-        // ============================================================
-        { id: 'l1', name: 'Mr. Olympia', rarity: 'legendary', image: '/assets/img/cards/Mr.Olympia.jpeg', desc: "Trofeul suprem. Ai reușit.", stats: { str: 999, respect: 1000 } },
-
-        // ============================================================
-        // --- EPIC (8) ---
-        // ============================================================
-        { id: 'e1', name: 'Creatine Mono', rarity: 'epic', image: '/assets/img/cards/CreatineMono.jpeg', desc: "Pudra albă a puterii. 5g zilnic.", stats: { str: 85, energy: 90 } },
-        { id: 'e2', name: 'Heavy Dumbbell', rarity: 'epic', image: '/assets/img/cards/HeavyDumbbell.jpeg', desc: "Fiare vechi. Destul de grele să zdrobească ego-uri.", stats: { str: 95, ego: -50 } },
-        { id: 'e3', name: 'Whey Isolate', rarity: 'epic', image: '/assets/img/cards/WheyIsolate.jpeg', desc: "90% proteine. Gust scump.", stats: { str: 80, wealth: -20 } },
-        { id: 'e4', name: 'Lifting Shoes', rarity: 'epic', image: '/assets/img/cards/LiftingShoes.jpeg', desc: "Toc solid pentru genuflexiuni adânci.", stats: { stability: 100, style: 50 } },
-        { id: 'e5', name: 'Massage Gun', rarity: 'epic', image: '/assets/img/cards/MassageGun.jpeg', desc: "Terapie percutivă. Sună ca o bormașină.", stats: { recovery: 100, noise: 80 } },
-        { id: 'e6', name: 'EZ Curl Bar', rarity: 'epic', image: '/assets/img/cards/EZCurlBar.jpeg', desc: "Bară curbată pentru bicepși masivi.", stats: { biceps: 100, wristPain: -50 } },
-        { id: 'e7', name: 'Pre-Workout', rarity: 'epic', image: '/assets/img/cards/Pre-Workout.jpeg', desc: "Furnicături de Beta-Alanină.", stats: { energy: 100, focus: 100 } },
-        { id: 'e8', name: 'Smart Watch', rarity: 'epic', image: '/assets/img/cards/SmartWatch.jpeg', desc: "Monitorizează fiecare bătaie. Nu muri.", stats: { tech: 100, anxiety: 20 } },
-
-        // ============================================================
-        // --- RARE (12) ---
-        // ============================================================
-        { id: 'r1', name: 'Pro Shaker', rarity: 'rare', image: '/assets/img/cards/ProShaker.jpeg', desc: "Tehnologie anti-scurgere. Are bilă de metal.", stats: { str: 10, mix: 100 } },
-        { id: 'r2', name: 'ZMA', rarity: 'rare', image: '/assets/img/cards/ZMA.jpeg', desc: "Somn adânc, vise mari.", stats: { recovery: 80, dreams: 100 } },
-        { id: 'r3', name: 'Wrist Wraps', rarity: 'rare', image: '/assets/img/cards/WristWraps.jpeg', desc: "Salvează încheieturile la împins greu.", stats: { support: 70, str: 20 } },
-        { id: 'r4', name: 'Knee Sleeves', rarity: 'rare', image: '/assets/img/cards/KneeSleeves.jpeg', desc: "Ține articulațiile calde.", stats: { warmth: 80, bounce: 30 } },
-        { id: 'r5', name: 'Liquid Chalk', rarity: 'rare', image: '/assets/img/cards/LiquidChalk.jpeg', desc: "Fără mizerie, priză maximă. Stil Ninja.", stats: { grip: 90, mess: 0 } },
-        { id: 'r6', name: 'Weight Vest', rarity: 'rare', image: '/assets/img/cards/WeightVest.jpeg', desc: "+10kg gravitație. Pentru cei hardcore.", stats: { difficulty: 90, str: 40 } },
-        { id: 'r7', name: 'Lifting Straps', rarity: 'rare', image: '/assets/img/cards/LiftingStraps.jpeg', desc: "Nu te mai ține priza? Acum te ține.", stats: { grip: 100, forearms: -10 } },
-        { id: 'r8', name: 'Omega 3', rarity: 'rare', image: '/assets/img/cards/Omega3.jpeg', desc: "Puterea creierului și lubrifiere articulații.", stats: { health: 50, iq: 10 } },
-        { id: 'r9', name: 'Peanut Butter', rarity: 'rare', image: '/assets/img/cards/PeanutButter.jpeg', desc: "Bombă calorică. Delicios.", stats: { calories: 500, joy: 100 } },
-        { id: 'r10', name: 'Gym Buddy', rarity: 'rare', image: '/assets/img/cards/GymBuddy.jpeg', desc: "Spawn rar. Ajută la asistență.", stats: { safety: 100, motivation: 50 } },
-        { id: 'r11', name: 'Foam Roller', rarity: 'rare', image: '/assets/img/cards/FoamRoller.jpeg', desc: "Doare atât de bine.", stats: { pain: 80, mobility: 50 } },
-        { id: 'r12', name: 'Yoga Mat', rarity: 'rare', image: '/assets/img/cards/YogaMat.jpeg', desc: "Spațiul meu sigur.", stats: { comfort: 60, zen: 100 } },
-
-        // ============================================================
-        // --- COMMON (40) ---
-        // ============================================================
-        { id: 'c1', name: 'Gym Socks', rarity: 'common', image: '/assets/img/cards/GymSocks.jpeg', desc: "Albe și simple. Măcar se potrivesc.", stats: { style: 5, smell: 0 } },
-        { id: 'c2', name: 'Plastic Bottle', rarity: 'common', image: '/assets/img/cards/PlasticBottle.jpeg', desc: "Refolosită de 50 de ori. Microplastice incluse.", stats: { health: -5, hydration: 50 } },
-        { id: 'c3', name: 'Sweat Towel', rarity: 'common', image: '/assets/img/cards/SweatTowel.jpeg', desc: "Pentru șters banca. Nu fi tipul ăla.", stats: { hygiene: 50, respect: 10 } },
-        { id: 'c4', name: 'Banana', rarity: 'common', image: '/assets/img/cards/Banana.jpeg', desc: "Pre-workout natural. Pompă de potasiu.", stats: { energy: 30, digest: 100 } },
-        { id: 'c5', name: 'Locker Key', rarity: 'common', image: '/assets/img/cards/LockerKey.jpeg', desc: "Nu o pierde. Pedeapsa sunt burpees.", stats: { anxiety: 20, access: 100 } },
-        { id: 'c6', name: 'Protein Bar', rarity: 'common', image: '/assets/img/cards/ProteinBar.jpeg', desc: "Gust de carton, efect magic.", stats: { protein: 20, taste: 5 } },
-        { id: 'c7', name: 'Elastic Band', rarity: 'common', image: '/assets/img/cards/ElasticBand.jpeg', desc: "Risc să te plesnească, dar bun la încălzire.", stats: { warmup: 50, danger: 20 } },
-        { id: 'c8', name: 'Chalk Block', rarity: 'common', image: '/assets/img/cards/ChalkBlock.jpeg', desc: "Face mizerie. Patronul te urăște.", stats: { grip: 80, mess: 100 } },
-        { id: 'c9', name: 'Headband', rarity: 'common', image: '/assets/img/cards/Headband.jpeg', desc: "Stil anii 80. Ține transpirația departe.", stats: { style: 80, vision: 100 } },
-        { id: 'c10', name: 'Broccoli', rarity: 'common', image: '/assets/img/cards/Broccoli.jpeg', desc: "Gust: 0/10. Sănătate: 10/10.", stats: { health: 100, taste: 0 } },
-        { id: 'c11', name: 'Chicken Breast', rarity: 'common', image: '/assets/img/cards/ChickenBreast.jpeg', desc: "Uscat și fără gust. Soarta culturistului.", stats: { protein: 30, joy: -10 } },
-        { id: 'c12', name: 'White Rice', rarity: 'common', image: '/assets/img/cards/WhiteRice.jpeg', desc: "Încărcare cu carbohidrați. Ușor de digerat.", stats: { carbs: 40, energy: 40 } },
-        { id: 'c13', name: 'Oats', rarity: 'common', image: '/assets/img/cards/Oats.jpeg', desc: "Micul dejun al campionilor (și cailor).", stats: { carbs: 50, pump: 20 } },
-        { id: 'c14', name: 'Coffee', rarity: 'common', image: '/assets/img/cards/Coffee.jpeg', desc: "Pre-workout ieftin. Tremurici garantat.", stats: { energy: 60, jitters: 80 } },
-        { id: 'c15', name: 'Lost Airpod', rarity: 'common', image: '/assets/img/cards/LostAirpod.jpeg', desc: "L-ai găsit pe stângul. Unde e dreptul?", stats: { music: 50, sadness: 50 } },
-        { id: 'c16', name: 'Gym Card', rarity: 'common', image: '/assets/img/cards/GymCard.jpeg', desc: "Nu uita să scanezi.", stats: { access: 100, memory: 10 } },
-        { id: 'c17', name: 'Skipping Rope', rarity: 'common', image: '/assets/img/cards/SkippingRope.jpeg', desc: "Cardio? Noi nu facem asta aici.", stats: { cardio: 100, fatigue: 100 } },
-        { id: 'c18', name: 'Tupperware', rarity: 'common', image: '/assets/img/cards/Tupperware.jpeg', desc: "Caserolă pătată cu sos de roșii.", stats: { prep: 100, stain: 100 } },
-        { id: 'c19', name: 'Protein Scoop', rarity: 'common', image: '/assets/img/cards/ProteinScoop.jpeg', desc: "Îngropată la fundul cutiei.", stats: { digging: 100, protein: 25 } },
-        { id: 'c20', name: 'Flip Flops', rarity: 'common', image: '/assets/img/cards/FlipFlops.jpeg', desc: "Papuci de duș. Esențiali pentru igienă.", stats: { hygiene: 100, style: 0 } },
-        { id: 'c21', name: 'Tangled Earphones', rarity: 'common', image: '/assets/img/cards/TangledEarphones.jpeg', desc: "10 minute de descurcat înainte de antrenament.", stats: { rage: 50, music: 100 } },
-        { id: 'c22', name: 'Warm Water', rarity: 'common', image: '/assets/img/cards/WarmWater.jpeg', desc: "De la robinet. Deloc răcoritoare.", stats: { hydration: 30, taste: -20 } },
-        { id: 'c23', name: 'Generic Shaker', rarity: 'common', image: '/assets/img/cards/GenericShaker.jpeg', desc: "Curge puțin. Miroase ciudat.", stats: { mix: 50, smell: 80 } },
-        { id: 'c24', name: 'Green Apple', rarity: 'common', image: '/assets/img/cards/GreenApple.jpeg', desc: "Față acră garantată. Fibre bune totuși.", stats: { health: 20, sour: 100 } },
-        { id: 'c25', name: 'Cheap Padlock', rarity: 'common', image: '/assets/img/cards/CheapPadlock.jpeg', desc: "Ai uitat codul? Cheamă foarfeca.", stats: { security: 20, panic: 50 } },
-        { id: 'c26', name: 'Cotton T-Shirt', rarity: 'common', image: '/assets/img/cards/CottonT-Shirt.jpeg', desc: "Devine greu când e ud. Greșeală de începător.", stats: { comfort: 50, weight: 10 } },
-        { id: 'c27', name: 'Canned Tuna', rarity: 'common', image: '/assets/img/cards/CannedTuna.jpeg', desc: "O deschizi în vestiar? Iei ban.", stats: { protein: 25, smell: 100 } },
-        { id: 'c28', name: '3-in-1 Soap', rarity: 'common', image: '/assets/img/cards/3-in-1Soap.jpeg', desc: "Șampon, gel de duș și degresant motor.", stats: { clean: 50, drySkin: 100 } },
-        { id: 'c29', name: 'Paper Towel', rarity: 'common', image: '/assets/img/cards/PaperTowel.jpeg', desc: "Aspru pe față, mai bun decât nimic.", stats: { absorb: 30, scratch: 20 } },
-        { id: 'c30', name: 'Spinach', rarity: 'common', image: '/assets/img/cards/Spinach.jpeg', desc: "Stil Popeye. Se ofilește în 2 secunde.", stats: { iron: 10, volume: -50 } },
-        { id: 'c31', name: 'Instant Coffee', rarity: 'common', image: '/assets/img/cards/InstantCoffee.jpeg', desc: "Doar apă fierbinte cu boabe. Trezește-te!", stats: { energy: 40, taste: 10 } },
-        { id: 'c32', name: 'Brown Rice', rarity: 'common', image: '/assets/img/cards/BrownRice.jpeg', desc: "Durează o veșnicie să fiarbă.", stats: { health: 60, time: -50 } },
-        { id: 'c33', name: 'Hair Tie', rarity: 'common', image: '/assets/img/cards/HairTie.jpeg', desc: "Mereu dispare când ai nevoie.", stats: { utility: 100, stealth: 100 } },
-        { id: 'c34', name: 'Day Pass', rarity: 'common', image: '/assets/img/cards/DayPass.jpeg', desc: "O singură intrare. Fă-o să conteze.", stats: { cost: 50, time: 24 } },
-        { id: 'c35', name: 'Yoga Ball', rarity: 'common', image: '/assets/img/cards/YogaBall.jpeg', desc: "Amuzant să sari pe ea. Greu să stai pe ea.", stats: { balance: 50, fun: 80 } },
-        { id: 'c36', name: 'Plastic Fork', rarity: 'common', image: '/assets/img/cards/PlasticFork.jpeg', desc: "S-a rupt când mâncai friptura.", stats: { utility: 10, durability: 0 } },
-        { id: 'c37', name: 'Rusty Plate', rarity: 'common', image: '/assets/img/cards/RustyPlate.jpeg', desc: "Fiare vechi. Nevoie de antitetanos?", stats: { weight: 20, rust: 100 } },
-        { id: 'c38', name: 'Out of Order', rarity: 'common', image: '/assets/img/cards/OutofOrder.jpeg', desc: "Aparatul pe care îl voiai e stricat.", stats: { disappointment: 100, rage: 50 } },
-        { id: 'c39', name: 'Mirror Selfie', rarity: 'common', image: '/assets/img/cards/MirrorSelfie.jpeg', desc: "Te-ai antrenat dacă nu ai postat?", stats: { narcissism: 100, gains: 0 } },
-        { id: 'c40', name: 'Callused Hands', rarity: 'common', image: '/assets/img/cards/CallusedHands.jpeg', desc: "Strângere de mână aspră. Insignă de onoare.", stats: { grip: 20, soft: -100 } }
-      ]
+      cards: collectionCards
     },
     legal: {
       privacy_title: "Politica de Confidențialitate",
       terms_title: "Termeni & Disclaimer Medical",
-      updated: "Ultima actualizare: Decembrie 2024",
+      privacy_updated: "Politica oficială este găzduită separat și este linkuită în footer.",
+      terms_updated: "Citește asta înainte să te antrenezi cu NRStrength.",
       privacy_content: [
-        { h: "1. Colectarea Datelor", p: "Colectăm adresa ta de email strict pentru lista de așteptare. Nu vindem datele tale către terți." },
-        { h: "2. Date de Sănătate", p: "În aplicația viitoare, toate datele de sănătate (greutate, poze) vor fi stocate local pe dispozitiv sau criptate securizat în cloud." },
-        { h: "3. Drepturile Tale", p: "Poți solicita ștergerea datelor tale oricând contactând support@nrstrength.com." }
+        { h: "Politica oficială", p: "Politica de confidențialitate NRStrength este publicată la https://sites.google.com/view/nrstrength-privacy/pagina-de-pornire. Aceasta este politica folosită pentru aplicația Android din Google Play." },
+        { h: "Date locale de antrenament", p: "Jurnalele de antrenament, nutriție și fitness sunt gândite să rămână pe dispozitiv pentru folosire offline. Datele de contact pentru întrebări de confidențialitate sunt pe pagina oficială." },
+        { h: "Acest site", p: "Site-ul de marketing poate colecta un email și o sugestie dacă trimiți formularul de idei. Nu vindem aceste informații." }
       ],
       terms_content: [
-        { h: "1. Disclaimer Medical (CRITIC)", p: "NRStrength nu este o aplicație medicală. Exercițiile și sugestiile AI sunt doar în scop informativ. Consultă un medic înainte de a începe orice program. Folosind aplicația, ești de acord că te antrenezi pe propriul risc." },
-        { h: "2. Proprietate Intelectuală", p: "Codul, designul și logica 'Antrenor Super Inteligent' sunt proprietatea NRStrength." },
-        { h: "3. Conduită", p: "Ne rezervăm dreptul de a bloca utilizatorii care încearcă să spargă, să copieze sau să abuzeze de platformă." }
+        { h: "1. Disclaimer Medical", p: "NRStrength nu este o aplicație medicală. Exercițiile, planurile, analizele și sugestiile Super Coach sunt doar informative. Consultă un medic înainte de orice program. Te antrenezi pe propriul risc." },
+        { h: "2. Abonamente", p: "Abonamentele NRStrength Pro lunar și anual sunt facturate prin Google Play. Prețul, reînnoirea și anularea urmează termenii Google Play afișați în aplicație." },
+        { h: "3. Proprietate intelectuală", p: "Numele, designul și experiența NRStrength aparțin Vanra Systems / NRStrength." }
       ]
     }
   }

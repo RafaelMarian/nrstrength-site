@@ -23,7 +23,7 @@ function LegalPage({ text, type }) {
           {title}
         </h1>
         <p className="subtitle" style={{color: 'var(--text-muted)'}}>
-          {t.updated}
+          {type === 'privacy' ? t.privacy_updated : t.terms_updated}
         </p>
       </header>
 
@@ -33,7 +33,7 @@ function LegalPage({ text, type }) {
             <h3 style={{color: 'var(--primary)', marginBottom: '1rem'}}>
               {section.h}
             </h3>
-            <p style={{lineHeight: '1.8', color: '#cbd5e1', marginBottom: '2rem'}}>
+            <p style={{lineHeight: '1.8', color: 'var(--text-muted)', marginBottom: '2rem'}}>
               {section.p}
             </p>
           </div>

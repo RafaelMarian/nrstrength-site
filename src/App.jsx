@@ -1,55 +1,63 @@
 import { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'; // Importăm Router
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
-// Componente
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import SuggestionModal from './components/SuggestionModal';
-
-// Pagini
-import Hero from './components/Hero';     // Folosim Hero+Features+Roadmap ca "Home"
+import Hero from './components/Hero';
 import Features from './components/Features';
+import Pricing from './components/Pricing';
+import Faq from './components/Faq';
 import Roadmap from './components/Roadmap';
 import TrainingPage from './pages/TrainingPage';
 import NutritionPage from './pages/NutritionPage';
 import ProfilePage from './pages/ProfilePage';
 import CoachPage from './pages/CoachPage';
 import FuturePage from './pages/FuturePage';
-import './App.css';
-import { content } from './content';
 import LegalPage from './pages/LegalPage';
-import CollectionPage from './pages/CollectionPage'; // Importăm Cărțile
+import CollectionPage from './pages/CollectionPage';
+import NotFoundPage from './pages/NotFoundPage';
+import HashScroll from './components/HashScroll';
+import { content } from './content';
+import './App.css';
 
-// Componenta Home (vechiul Landing Page)
 const Home = ({ text, onOpenSuggestionModal }) => (
   <>
     <Hero text={text.hero} />
     <Features text={text.features} onOpenSuggestionModal={onOpenSuggestionModal} />
+    <Pricing text={text.pricing} />
+    <Faq text={text.faq} />
     <Roadmap text={text.roadmap} />
   </>
 );
 
 function App() {
-  const [lang, setLang] = useState('en');
+  const [lang, setLang] = useState(() => sessionStorage.getItem('nrstrength-lang') || 'en');
   const [showSuggestionModal, setShowSuggestionModal] = useState(false);
-  const toggleLang = () => setLang(lang === 'en' ? 'ro' : 'en');
+  const toggleLang = () => {
+    const next = lang === 'en' ? 'ro' : 'en';
+    sessionStorage.setItem('nrstrength-lang', next);
+    setLang(next);
+  };
   const text = content[lang];
 
   useEffect(() => {
-    AOS.init({ duration: 1000, once: true });
+    document.body.classList.add('dark-mode');
+    AOS.init({ duration: 800, once: true });
   }, []);
 
   return (
     <Router>
       <div className="app-container">
-        <Navbar 
-          text={text} // Trimitem tot textul pt noile linkuri
-          lang={lang} 
-          toggleLang={toggleLang} 
+        <HashScroll />
+        <Navbar
+          text={text}
+          lang={lang}
+          toggleLang={toggleLang}
         />
-        
+
         <Routes>
           <Route path="/" element={<Home text={text} onOpenSuggestionModal={() => setShowSuggestionModal(true)} />} />
           <Route path="/training" element={<TrainingPage text={text} />} />
@@ -59,7 +67,8 @@ function App() {
           <Route path="/future" element={<FuturePage text={text} />} />
           <Route path="/privacy" element={<LegalPage text={text} type="privacy" />} />
           <Route path="/terms" element={<LegalPage text={text} type="terms" />} />
-          <Route path="/collection" element={<CollectionPage text={text} />} /> {/* Cards */}
+          <Route path="/collection" element={<CollectionPage text={text} />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
 
         {showSuggestionModal && <SuggestionModal onClose={() => setShowSuggestionModal(false)} />}
