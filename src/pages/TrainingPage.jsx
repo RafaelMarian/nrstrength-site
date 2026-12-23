@@ -41,7 +41,7 @@ function TrainingPage({ text }) {
             
             <Link to="/training/coach">
               <button className="cta-btn small" style={{marginTop: '20px'}}>
-                {text.pages?.coach_btn || "Coach AI"} &rarr;
+                {text.pages?.coach_btn || "See Super Coach"} &rarr;
               </button>
             </Link>
           </header>

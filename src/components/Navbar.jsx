@@ -1,93 +1,83 @@
-import React from 'react';
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import logo from '../assets/logo.png'; // Asigură-te că imaginea e acolo
+import logo from '../assets/logo.png';
+import { PLAY_STORE_URL } from '../content';
 
 function Navbar({ text, lang, toggleLang }) {
   const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  // 1. Extragem textele. Dacă lipsesc, folosim fallback-uri în Engleză.
-  const tPages = text.pages || { 
-    training: "Training", 
-    nutrition: "Nutrition", 
-    profile: "Profile", 
-    future: "Dev Log" 
+  const tPages = text.pages || {
+    training: "Log",
+    nutrition: "Tools",
+    profile: "RPG",
+    future: "Updates"
   };
-  const tNav = text.nav || { 
-    features: "Features", 
-    roadmap: "Roadmap", 
-    download: "Get App" ,
-    cards: "Cards "
+  const tNav = text.nav || {
+    features: "Features",
+    pricing: "Free vs Pro",
+    download: "Get the App",
+    cards: "Gallery"
   };
 
-  // 2. Funcție Toggle Dark Mode
+  const closeMenu = () => setMenuOpen(false);
+
   const toggleTheme = () => {
-    document.body.classList.toggle('dark-mode');
+    const nextLight = !document.body.classList.contains('light-mode');
+    document.body.classList.toggle('light-mode', nextLight);
+    document.body.classList.toggle('dark-mode', !nextLight);
   };
 
   return (
-    <nav className="navbar" data-aos="fade-down">
-      
-      {/* --- LOGO --- */}
-      <Link to="/" className="logo-link">
+    <nav className="navbar">
+      <Link to="/" className="logo-link" onClick={closeMenu}>
         <img src={logo} alt="NRStrength Logo" className="nav-logo-img" />
-        {/* Poți șterge span-ul de versiune dacă vrei doar logo-ul curat */}
-        <span className="version">v1.0.0</span> 
       </Link>
-      
-      {/* --- LINK-URI --- */}
-      <ul className="nav-links">
-        {/* A. Link-uri Marketing (Duc la secțiuni de pe Home) */}
-        {/* Folosim /# pentru a funcționa și dacă ești pe pagina Training */}
-        <li><a href="/#features">{tNav.features}</a></li>
-        <li><a href="/#roadmap">{tNav.roadmap}</a></li>
 
-        {/* Separator subtil */}
-        <li style={{opacity: 0.2}}>|</li>
+      <button
+        className="menu-btn"
+        type="button"
+        aria-expanded={menuOpen}
+        aria-label="Toggle navigation"
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        {menuOpen ? '✕' : '☰'}
+      </button>
 
-        {/* B. Link-uri Aplicație (Duc la pagini separate) */}
+      <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
+        <li><Link to="/#features" onClick={closeMenu}>{tNav.features}</Link></li>
+        <li><Link to="/#pricing" onClick={closeMenu}>{tNav.pricing}</Link></li>
         <li>
-          {/* Folosim .includes pentru Training ca să rămână activ și când ești pe Coach (/training/coach) */}
-          <Link to="/training" className={location.pathname.includes('/training') ? 'active-link' : ''}>
+          <Link to="/training" className={location.pathname.includes('/training') ? 'active-link' : ''} onClick={closeMenu}>
             {tPages.training}
           </Link>
         </li>
         <li>
-          <Link to="/nutrition" className={location.pathname === '/nutrition' ? 'active-link' : ''}>
-            {tPages.nutrition}
-          </Link>
-        </li>
-        <li>
-          <Link to="/profile" className={location.pathname === '/profile' ? 'active-link' : ''}>
+          <Link to="/profile" className={location.pathname === '/profile' ? 'active-link' : ''} onClick={closeMenu}>
             {tPages.profile}
           </Link>
         </li>
         <li>
-          <Link to="/future" className={location.pathname === '/future' ? 'active-link' : ''}>
-            {tPages.future || "Dev Log"}
+          <Link to="/nutrition" className={location.pathname === '/nutrition' ? 'active-link' : ''} onClick={closeMenu}>
+            {tPages.nutrition}
           </Link>
         </li>
         <li>
-          <Link to="/collection" className={location.pathname === '/collection' ? 'active-link' : ''}>
-            {tNav.cards}
+          <Link to="/future" className={location.pathname === '/future' ? 'active-link' : ''} onClick={closeMenu}>
+            {tPages.future}
           </Link>
         </li>
       </ul>
 
-      {/* --- ACȚIUNI (Dreapta) --- */}
       <div className="nav-actions">
-        {/* Buton Theme Toggle */}
-        <button onClick={toggleTheme} className="lang-btn" title="Toggle Light/Dark Mode">
-          🌗
+        <button onClick={toggleTheme} className="lang-btn" title="Toggle Light/Dark Mode" type="button">
+          ◐
         </button>
-
-        {/* Buton Limbă */}
-        <button onClick={toggleLang} className="lang-btn">
-          {lang === 'en' ? '🇷🇴' : '🇬🇧'}
+        <button onClick={toggleLang} className="lang-btn" type="button">
+          {lang === 'en' ? 'RO' : 'EN'}
         </button>
-        
-        {/* Buton Download/Join */}
-        <a href="https://play.google.com/store/apps/details?id=com.nrstrength.app" target="_blank" rel="noopener noreferrer" className="cta-btn small">
-          {tNav.download || "Get App"}
+        <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="cta-btn small">
+          {tNav.download}
         </a>
       </div>
     </nav>

@@ -1,29 +1,27 @@
-import React from 'react';
-import { Link } from 'react-router-dom'; // Importăm Link
+import { Link } from 'react-router-dom';
+import { PLAY_STORE_URL, PRIVACY_POLICY_URL } from '../content';
 
 function Footer({ text }) {
-  // Verificăm dacă text există, altfel fallback
-  const t = text || { rights: "All rights reserved", slogan: "..." };
+  const t = text || { rights: "All rights reserved.", slogan: "" };
 
   return (
     <footer className="footer">
       <div className="footer-content">
         <div className="footer-logo">NRStrength</div>
-        
+        <p className="footer-brand">Vanra Systems</p>
+
         <div className="social-links">
-          <a href="#" target="_blank">Instagram</a>
-          <a href="#" target="_blank">TikTok</a>
-          <a href="#" target="_blank">Discord</a>
+          <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">Google Play</a>
+          <a href="https://www.youtube.com/watch?v=dlEb7lrQfss" target="_blank" rel="noreferrer">Trailer</a>
+          <a href="https://vancarafaelmarian.netlify.app/" target="_blank" rel="noreferrer">Developer</a>
         </div>
 
-        {/* LINKURI LEGALE AICI */}
-        <div className="legal-links" style={{marginBottom: '1.5rem', display: 'flex', gap: '1.5rem', justifyContent: 'center', fontSize: '0.9rem'}}>
-          <a href="https://sites.google.com/view/nrstrength-privacy/pagina-de-pornire" target="_blank" rel="noopener noreferrer" style={{color: 'var(--text-muted)', textDecoration: 'none'}}>
-             Privacy Policy
+        <div className="legal-links">
+          <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer">
+            {t.privacy || "Privacy Policy"}
           </a>
-          <Link to="/terms" style={{color: 'var(--text-muted)', textDecoration: 'none'}}>
-             Terms & Medical
-          </Link>
+          <Link to="/privacy">Privacy summary</Link>
+          <Link to="/terms">{t.terms || "Terms & Medical"}</Link>
         </div>
 
         <p>&copy; {new Date().getFullYear()} NRStrength. {t.rights}</p>
