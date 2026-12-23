@@ -30,7 +30,7 @@ function LegalPage({ text, type }) {
       <div className="legal-content">
         {contentData.map((section, idx) => (
           <div key={idx} className="legal-section" data-aos="fade-up" data-aos-delay={idx * 100}>
-            <h3 style={{color: 'var(--primary)', marginBottom: '1rem'}}>
+            <h3 style={{color: 'var(--accent-text)', marginBottom: '1rem'}}>
               {section.h}
             </h3>
             <p style={{lineHeight: '1.8', color: 'var(--text-muted)', marginBottom: '2rem'}}>

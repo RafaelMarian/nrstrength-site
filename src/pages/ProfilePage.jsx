@@ -85,7 +85,7 @@ function ProfilePage({ text }) {
 
       {/* --- TECH DEEP DIVE (Secțiunea de jos) --- */}
       <section className="tech-section">
-        <h2 style={{color: 'var(--secondary)'}} data-aos="fade-up">
+        <h2 style={{color: 'var(--text)'}} data-aos="fade-up">
           {t.tech_title}
         </h2>
         <p style={{marginBottom: '3rem', color: 'var(--text-muted)'}} data-aos="fade-up">

@@ -21,6 +21,7 @@ import CollectionPage from './pages/CollectionPage';
 import NotFoundPage from './pages/NotFoundPage';
 import HashScroll from './components/HashScroll';
 import { content } from './content';
+import { applyTheme, getStoredTheme } from './theme';
 import './App.css';
 
 const Home = ({ text, onOpenSuggestionModal }) => (
@@ -35,7 +36,11 @@ const Home = ({ text, onOpenSuggestionModal }) => (
 
 function App() {
   const [lang, setLang] = useState(() => sessionStorage.getItem('nrstrength-lang') || 'en');
+  const [theme, setTheme] = useState(() => getStoredTheme());
   const [showSuggestionModal, setShowSuggestionModal] = useState(false);
+  const toggleTheme = () => {
+    setTheme((current) => applyTheme(current === 'dark' ? 'light' : 'dark'));
+  };
   const toggleLang = () => {
     const next = lang === 'en' ? 'ro' : 'en';
     sessionStorage.setItem('nrstrength-lang', next);
@@ -44,9 +49,9 @@ function App() {
   const text = content[lang];
 
   useEffect(() => {
-    document.body.classList.add('dark-mode');
+    applyTheme(theme);
     AOS.init({ duration: 800, once: true });
-  }, []);
+  }, [theme]);
 
   return (
     <Router>
@@ -56,6 +61,8 @@ function App() {
           text={text}
           lang={lang}
           toggleLang={toggleLang}
+          theme={theme}
+          toggleTheme={toggleTheme}
         />
 
         <Routes>

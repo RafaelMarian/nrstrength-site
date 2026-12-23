@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import logo from '../assets/logo.png';
+import logoDark from '../assets/logo-dark.png';
+import logoLight from '../assets/logo-light.png';
 import { PLAY_STORE_URL } from '../content';
 
-function Navbar({ text, lang, toggleLang }) {
+function Navbar({ text, lang, toggleLang, theme, toggleTheme }) {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -22,16 +23,11 @@ function Navbar({ text, lang, toggleLang }) {
 
   const closeMenu = () => setMenuOpen(false);
 
-  const toggleTheme = () => {
-    const nextLight = !document.body.classList.contains('light-mode');
-    document.body.classList.toggle('light-mode', nextLight);
-    document.body.classList.toggle('dark-mode', !nextLight);
-  };
-
   return (
     <nav className="navbar">
       <Link to="/" className="logo-link" onClick={closeMenu}>
-        <img src={logo} alt="NRStrength Logo" className="nav-logo-img" />
+        <img src={logoDark} alt="NRStrength Logo" className="nav-logo-img logo-dark" />
+        <img src={logoLight} alt="" className="nav-logo-img logo-light" />
       </Link>
 
       <button
@@ -70,8 +66,14 @@ function Navbar({ text, lang, toggleLang }) {
       </ul>
 
       <div className="nav-actions">
-        <button onClick={toggleTheme} className="lang-btn" title="Toggle Light/Dark Mode" type="button">
-          ◐
+        <button
+          onClick={toggleTheme}
+          className="theme-btn"
+          title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          type="button"
+        >
+          {theme === 'dark' ? 'Light' : 'Dark'}
         </button>
         <button onClick={toggleLang} className="lang-btn" type="button">
           {lang === 'en' ? 'RO' : 'EN'}
